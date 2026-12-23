@@ -9,4 +9,6 @@ public enum Ruolo {
     Ruolo(String username) {
         this.username = username;
     }
+
+    public String getUsername() { return username; }
 }

@@ -1,3 +1,5 @@
+package mvc.view;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -8,7 +10,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("resources/mainScene.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("resources/fxml/loginScene.fxml"));
         Scene mainScene = new Scene(root);
         stage.setTitle("CinetecaFX");
         stage.setScene(mainScene);
