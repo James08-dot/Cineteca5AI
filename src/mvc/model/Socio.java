@@ -3,14 +3,15 @@ package mvc.model;
 public class Socio {
 
     private String tessera;
-    private String nome, cognome, email, data_iscrizione;
+    private String nome, cognome, email, telefono, data_iscrizione;
     private boolean attivo;
 
-    public Socio(String tessera, String nome, String cognome, String email, String data_iscrizione, boolean attivo) {
+    public Socio(String tessera, String nome, String cognome, String email, String telefono, String data_iscrizione, boolean attivo) {
         this.tessera = tessera;
         this.nome = nome;
         this.cognome = cognome;
         this.email = email;
+        this.telefono = telefono;
         this.data_iscrizione = data_iscrizione;
         this.attivo = attivo;
     }
@@ -45,6 +46,14 @@ public class Socio {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
     }
 
     public String getData_iscrizione() {
