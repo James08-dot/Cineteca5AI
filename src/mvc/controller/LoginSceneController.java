@@ -2,15 +2,13 @@ package mvc.controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.stage.Stage;
+import mvc.DAO.UtenteCSVDAOImpl;
+import mvc.model.Utente;
 import mvc.model.enums.Ruolo;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public class LoginSceneController {
 
@@ -18,31 +16,29 @@ public class LoginSceneController {
     TextField usernameField;
     @FXML
     PasswordField pwdField;
+    @FXML
+    CheckBox sessionCheckBox;
 
-    Parent root;
-    Stage stage;
-    Scene scene;
+    private UtenteCSVDAOImpl utente;
+
+    public LoginSceneController() {
+        utente = new UtenteCSVDAOImpl();
+    }
 
     public void login(ActionEvent event) throws IOException{
-        if (credentialsCorrect(usernameField.getText(), pwdField.getText())) {
-            if (Ruolo.AMMINISTRATORE.getUsername().equals(usernameField.getText())) {
-                root = FXMLLoader.load(getClass().getResource("../view/amministratoreScene.fxml"));
-                stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
-                scene = new Scene(root);
-                stage.setScene(scene);
-                stage.show();
-            }
-            else if (Ruolo.BIBLIOTECARIO.getUsername().equals(usernameField.getText())) {
-                root = FXMLLoader.load(getClass().getResource("../view/bibliotecarioScene.fxml"));
-                stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
-                scene = new Scene(root);
-                stage.setScene(scene);
-                stage.show();
-            }
+        Utente u = auth(usernameField.getText(), pwdField.getText()).get();
+        if (u.getRuolo() == Ruolo.AMMINISTRATORE) {
+            SceneHandler.getInstance().changeScene(event, "../view/amministratoreScene.fxml");
+        }
+        else if (u.getRuolo() == Ruolo.BIBLIOTECARIO) {
+            SceneHandler.getInstance().changeScene(event, "../view/bibliotecarioScene.fxml");
         }
     }
 
-    private boolean credentialsCorrect(String username, String passwd) {
-        return true;
+    private Optional<Utente> auth(String username, String passwd) {
+        Optional<Utente> opt = utente.findById(username);
+        if (opt.isPresent()) // se utente è presente & se passwd corrisponde
+            return opt;
+        return Optional.empty();
     }
 }
