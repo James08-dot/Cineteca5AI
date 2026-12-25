@@ -26,6 +26,7 @@ public class LoginSceneController {
     }
 
     public void login(ActionEvent event) throws IOException{
+        if (usernameField.getText().isEmpty() || pwdField.getText().isEmpty()) return;
         Utente u = auth(usernameField.getText(), pwdField.getText()).get();
         if (u.getRuolo() == Ruolo.AMMINISTRATORE) {
             SceneHandler.getInstance().changeScene(event, "../view/amministratoreScene.fxml");

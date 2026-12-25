@@ -4,7 +4,7 @@ import mvc.model.enums.Genere;
 
 public class Film {
 
-    private int codice;
+    private String codice;
     private String titolo;
     private String durata_min;
     private Genere genere;
@@ -12,7 +12,7 @@ public class Film {
     private String trama;
     private String classificazione_eta;
 
-    public Film(int codice, String titolo, String durata_min, Genere genere, Regista regista, String trama, String classificazione_eta) {
+    public Film(String codice, String titolo, String durata_min, Genere genere, Regista regista, String trama, String classificazione_eta) {
         this.codice = codice;
         this.titolo = titolo;
         this.durata_min = durata_min;
@@ -22,11 +22,11 @@ public class Film {
         this.classificazione_eta = classificazione_eta;
     }
 
-    public int getCodice() {
+    public String getCodice() {
         return codice;
     }
 
-    public void setCodice(int codice) {
+    public void setCodice(String codice) {
         this.codice = codice;
     }
 

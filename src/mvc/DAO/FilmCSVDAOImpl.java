@@ -1,15 +1,22 @@
 package mvc.DAO;
 
+import mvc.controller.DAOFactory;
 import mvc.model.Film;
+import mvc.model.Regista;
 import mvc.model.enums.Genere;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class FilmCSVDAOImpl implements FilmDAO{
 
-    private File userFile;
+    private File filmFile;
 
     @Override
     public List<Film> findByTitolo(String parteTitolo) throws DAOException {
@@ -38,11 +45,31 @@ public class FilmCSVDAOImpl implements FilmDAO{
 
     @Override
     public Optional<Film> findById(String key) throws DAOException {
+        List<Film> tmp = findAll();
+        for (Film f : tmp) {
+            if (f.getCodice().equals(key))
+                return Optional.of(f);
+        }
         return Optional.empty();
     }
 
     @Override
     public List<Film> findAll() throws DAOException {
-        return List.of();
+        if (!filmFile.exists()) return new ArrayList<>();
+        List<Film> tmp = new ArrayList<>();
+        try(BufferedReader reader = new BufferedReader(new FileReader(filmFile, StandardCharsets.UTF_8))) {
+            String l;
+            while((l = reader.readLine()) != null) {
+                l = reader.readLine();
+                String[] data = l.split(";");
+                Regista r = DAOFactory.getInstance().getRegistaDAO()
+                        .findById(Integer.parseInt(data[4]))
+                        .orElseThrow(() -> new DAOException("Regista non può essere null!"));
+                tmp.add(new Film(data[0], data[1], data[2], Genere.valueOf(data[3]), r, data[5], data[6]));
+            }
+        } catch(IOException e) {
+            return new ArrayList<>();
+        }
+        return tmp;
     }
 }

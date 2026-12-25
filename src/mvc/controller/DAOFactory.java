@@ -12,6 +12,7 @@ public class DAOFactory {
     private GenericDAO<Prestito, Integer> prestitoDAO;
     private GenericDAO<Socio, String> socioDAO;
     private GenericDAO<Utente, String> utenteDAO;
+    private GenericDAO<Regista, Integer> registaDAO;
 
     public static DAOFactory getInstance() {
         if (instance == null) instance = new DAOFactory();
@@ -45,5 +46,10 @@ public class DAOFactory {
     public GenericDAO<Utente, String> getUtenteDAO() {
         if (utenteDAO == null) utenteDAO = new UtenteCSVDAOImpl();
         return utenteDAO;
+    }
+
+    public GenericDAO<Regista, Integer> getRegistaDAO() {
+        if (registaDAO == null) registaDAO = new RegistaDAOImpl();
+        return registaDAO;
     }
 }
