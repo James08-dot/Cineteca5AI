@@ -27,19 +27,23 @@ public class LoginSceneController {
 
     public void login(ActionEvent event) throws IOException{
         if (usernameField.getText().isEmpty() || pwdField.getText().isEmpty()) return;
-        Utente u = auth(usernameField.getText(), pwdField.getText()).get();
-        if (u.getRuolo() == Ruolo.AMMINISTRATORE) {
-            SceneHandler.getInstance().changeScene(event, "../view/amministratoreScene.fxml");
-        }
-        else if (u.getRuolo() == Ruolo.BIBLIOTECARIO) {
-            SceneHandler.getInstance().changeScene(event, "../view/bibliotecarioScene.fxml");
+        try {
+            Utente u = auth(usernameField.getText(), pwdField.getText());
+            if (u.getRuolo() == Ruolo.AMMINISTRATORE) {
+                SceneHandler.getInstance().changeScene(event, "../view/amministratoreScene.fxml");
+            }
+            else if (u.getRuolo() == Ruolo.BIBLIOTECARIO) {
+                SceneHandler.getInstance().changeScene(event, "../view/bibliotecarioScene.fxml");
+            }
+        } catch(NoSuchFieldError | NullPointerException e) {
+            SceneHandler.getInstance().showDialog("Utente non esiste!", Alert.AlertType.ERROR);
         }
     }
 
-    private Optional<Utente> auth(String username, String passwd) {
+    private Utente auth(String username, String passwd) {
         Optional<Utente> opt = utente.findById(username);
         if (opt.isPresent()) // se utente è presente & se passwd corrisponde
-            return opt;
-        return Optional.empty();
+            return opt.get();
+        return null;
     }
 }

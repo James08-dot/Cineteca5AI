@@ -5,6 +5,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -34,5 +36,8 @@ public class SceneHandler {
         stage.show();
     }
 
-    //public void showDialog() {}
+    public void showDialog(String msg, AlertType type) {
+        Alert alert = new Alert(type, msg);
+        alert.show();
+    }
 }
