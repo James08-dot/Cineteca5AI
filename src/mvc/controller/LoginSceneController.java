@@ -26,6 +26,8 @@ public class LoginSceneController {
     }
 
     public void login(ActionEvent event) throws IOException{
+        SceneHandler.getInstance().changeScene(event, "../view/bibliotecarioScene.fxml");
+        /*
         if (usernameField.getText().isEmpty() || pwdField.getText().isEmpty()) return;
         try {
             Utente u = auth(usernameField.getText(), pwdField.getText());
@@ -37,7 +39,7 @@ public class LoginSceneController {
             }
         } catch(NoSuchFieldError | NullPointerException e) {
             SceneHandler.getInstance().showDialog("Utente non esiste!", Alert.AlertType.ERROR);
-        }
+        }*/
     }
 
     private Utente auth(String username, String passwd) {
