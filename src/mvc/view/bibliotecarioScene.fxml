@@ -20,7 +20,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mvc.controller.BibliotecarioSceneController">
    <top>
       <MenuBar>
          <menus>
@@ -33,7 +33,7 @@
                   </MenuItem>
                   <MenuItem fx:id="miCartellaDati" mnemonicParsing="false" text="Cartella dati..." />
                   <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem fx:id="miLogout" mnemonicParsing="false" text="Cambia utente / Logout" />
+                  <MenuItem fx:id="miLogout" mnemonicParsing="false" onAction="#logout" text="Cambia utente / Logout" />
                   <MenuItem fx:id="miEsci" mnemonicParsing="false" text="Esci">
                      <accelerator>
                         <KeyCodeCombination alt="UP" code="Q" control="DOWN" meta="UP" shift="UP" shortcut="UP" />

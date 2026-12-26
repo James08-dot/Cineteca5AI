@@ -7,6 +7,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.MenuItem;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -30,7 +31,12 @@ public class SceneHandler {
 
     public void changeScene(ActionEvent event, String path, String pageName) throws IOException {
         root = FXMLLoader.load(getClass().getResource(path));
-        stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
+        Object src = event.getSource();
+        if (src instanceof Node n)
+            stage = (Stage) n.getScene().getWindow();
+        else if (src instanceof MenuItem m)
+            stage = (Stage) m.getParentPopup().getOwnerWindow();
+        else throw new IllegalStateException("Stage non disponibile");
         scene = new Scene(root);
         stage.setTitle(pageName);
         stage.setScene(scene);
