@@ -12,12 +12,9 @@ import java.util.Optional;
 
 public class LoginSceneController {
 
-    @FXML
-    TextField usernameField;
-    @FXML
-    PasswordField pwdField;
-    @FXML
-    CheckBox sessionCheckBox;
+    @FXML TextField usernameField;
+    @FXML PasswordField pwdField;
+    @FXML CheckBox sessionCheckBox;
 
     private UtenteCSVDAOImpl utente;
 
@@ -26,20 +23,18 @@ public class LoginSceneController {
     }
 
     public void login(ActionEvent event) throws IOException{
-        SceneHandler.getInstance().changeScene(event, "../view/bibliotecarioScene.fxml");
-        /*
         if (usernameField.getText().isEmpty() || pwdField.getText().isEmpty()) return;
         try {
-            Utente u = auth(usernameField.getText(), pwdField.getText());
-            if (u.getRuolo() == Ruolo.AMMINISTRATORE) {
-                SceneHandler.getInstance().changeScene(event, "../view/amministratoreScene.fxml");
+            //Utente u = auth(usernameField.getText(), pwdField.getText());
+            if (usernameField.getText().equals("a")) {
+                SceneHandler.getInstance().changeScene(event, "../view/amministratoreScene.fxml", "CinetecaFX — Amministratore");
             }
-            else if (u.getRuolo() == Ruolo.BIBLIOTECARIO) {
-                SceneHandler.getInstance().changeScene(event, "../view/bibliotecarioScene.fxml");
+            else if (usernameField.getText().equals("b")) {
+                SceneHandler.getInstance().changeScene(event, "../view/bibliotecarioScene.fxml", "CinetecaFX — Bibliotecario");
             }
         } catch(NoSuchFieldError | NullPointerException e) {
             SceneHandler.getInstance().showDialog("Utente non esiste!", Alert.AlertType.ERROR);
-        }*/
+        }
     }
 
     private Utente auth(String username, String passwd) {

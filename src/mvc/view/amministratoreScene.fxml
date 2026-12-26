@@ -54,17 +54,25 @@
                   <Insets bottom="15.0" top="15.0" />
                </padding>
             </Separator>
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="185.0" text="Utenti">
+            <Label text="Gestione utenti">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="15.0" />
+               </VBox.margin>
+            </Label>
+            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="185.0" text="+ Nuovo utente">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="185.0" text="Max prestiti">
+            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="185.0" text="Aggiorna Utente">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="185.0" text="Durata prestiti">
+            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="185.0" text="Elimina utente">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
@@ -94,20 +102,12 @@
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </HBox.margin>
                   </Region>
-                  <Button mnemonicParsing="false" text="+ Nuovo utente">
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
+                  <Button mnemonicParsing="false" text="Max prestiti">
                      <HBox.margin>
                         <Insets left="5.0" right="5.0" />
                      </HBox.margin>
                   </Button>
-                  <Button mnemonicParsing="false" text="Aggiorna utente">
-                     <HBox.margin>
-                        <Insets left="5.0" right="5.0" />
-                     </HBox.margin>
-                  </Button>
-                  <Button mnemonicParsing="false" text="Elimina utente">
+                  <Button mnemonicParsing="false" text="Durata prestiti">
                      <HBox.margin>
                         <Insets left="5.0" right="5.0" />
                      </HBox.margin>

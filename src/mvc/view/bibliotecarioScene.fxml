@@ -46,7 +46,7 @@
                   <MenuItem fx:id="miFilm" mnemonicParsing="false" />
                   <MenuItem fx:id="miRegisti" mnemonicParsing="false" />
                   <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem fx:id="miRicerca" mnemonicParsing="false" >
+                  <MenuItem fx:id="miRicerca" mnemonicParsing="false">
                      <accelerator>
                         <KeyCodeCombination alt="UP" code="F" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
                      </accelerator>
