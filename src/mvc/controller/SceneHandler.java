@@ -28,12 +28,17 @@ public class SceneHandler {
 
     }
 
-    public void changeScene(ActionEvent event, String path) throws IOException {
+    public void changeScene(ActionEvent event, String path, String pageName) throws IOException {
         root = FXMLLoader.load(getClass().getResource(path));
         stage = (Stage) ((Node)event.getSource()).getScene().getWindow();
         scene = new Scene(root);
+        stage.setTitle(pageName);
         stage.setScene(scene);
         stage.show();
+    }
+
+    public void changeScene(ActionEvent event, String path) throws IOException {
+        changeScene(event,path,"CinetecaFX");
     }
 
     public void showDialog(String msg, AlertType type) {
