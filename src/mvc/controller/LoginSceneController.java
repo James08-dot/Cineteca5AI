@@ -15,25 +15,29 @@ public class LoginSceneController {
     @FXML TextField usernameField;
     @FXML PasswordField pwdField;
     @FXML CheckBox sessionCheckBox;
-
+    @FXML Label errorLabel;
     private UtenteCSVDAOImpl utente;
 
     public LoginSceneController() {
         utente = new UtenteCSVDAOImpl();
     }
 
-    public void login(ActionEvent event) throws IOException{
-        if (usernameField.getText().isEmpty() || pwdField.getText().isEmpty()) return;
-        try {
-            Utente u = auth(usernameField.getText(), pwdField.getText());
-            if (u.getRuolo() == Ruolo.AMMINISTRATORE) {
-                SceneHandler.getInstance().changeScene(event, "../view/amministratoreScene.fxml", "CinetecaFX — Amministratore");
-            }
-            else if (u.getRuolo() == Ruolo.BIBLIOTECARIO) {
-                SceneHandler.getInstance().changeScene(event, "../view/bibliotecarioScene.fxml", "CinetecaFX — Bibliotecario");
-            }
-        } catch(NoSuchFieldError | NullPointerException e) {
-            SceneHandler.getInstance().showDialog("Utente non esiste!", Alert.AlertType.ERROR);
+    public void login(ActionEvent event) throws IOException {
+        errorLabel.setText("");
+        if (usernameField.getText().isEmpty() || pwdField.getText().isEmpty()) {
+            errorLabel.setText("Le credenziali sono vuote!");
+            return;
+        }
+        Utente u = auth(usernameField.getText(), pwdField.getText());
+        if (u == null) {
+            errorLabel.setText("Username e/o password sono errati!");
+            return;
+        }
+        if (u.getRuolo() == Ruolo.AMMINISTRATORE) {
+            SceneHandler.getInstance().changeScene(event, "../view/amministratoreScene.fxml", "CinetecaFX — Amministratore");
+        }
+        else if (u.getRuolo() == Ruolo.BIBLIOTECARIO) {
+            SceneHandler.getInstance().changeScene(event, "../view/bibliotecarioScene.fxml", "CinetecaFX — Bibliotecario");
         }
     }
 
