@@ -1,5 +1,12 @@
+.login-root {
+    -fx-background-image: url("https://img.magnific.com/free-photo/particle-lines-futuristic-gradient-background_53876-104053.jpg?semt=ais_hybrid&w=740&q=80");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+}
+
 #login-card{
-    -fx-background-color: rgba(255, 255, 255, 0.85);
+    -fx-background-color: rgba(255, 255, 255, 0.5);
     -fx-background-radius: 18;
     -fx-border-color: #E2E8F0;
     -fx-border-width: 1;
