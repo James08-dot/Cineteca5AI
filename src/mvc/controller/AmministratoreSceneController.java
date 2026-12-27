@@ -17,13 +17,13 @@ import java.util.List;
 
 public class AmministratoreSceneController {
 
-    @FXML Button AdduserBtn, updateUserBtn, deleteUserBtn, maxPrestitiBtn, durataPrestitiBtn;
-    @FXML TextField searchbar;
+    /*@FXML Button AdduserBtn, updateUserBtn, deleteUserBtn, maxPrestitiBtn, durataPrestitiBtn;
+    @FXML TextField searchbar;*/
     @FXML TableView<Utente> utentiTable;
     @FXML TableColumn<Utente, Integer> colCodice;
     @FXML TableColumn<Utente, String> colUsername;
     @FXML TableColumn<Utente, Ruolo> colRuolo;
-    /*
+
     private final ObservableList<Utente> data = FXCollections.observableArrayList();
 
     @FXML
@@ -32,6 +32,7 @@ public class AmministratoreSceneController {
         colUsername.setCellValueFactory(new PropertyValueFactory<>("username"));
         colRuolo.setCellValueFactory(new PropertyValueFactory<>("ruolo"));
         utentiTable.setItems(data);
+        setUtenti(DAOFactory.getInstance().getUtenteDAO().findAll());
     }
 
     public void setUtenti(List<Utente> lista) {
@@ -41,8 +42,9 @@ public class AmministratoreSceneController {
     public void aggiungiUtente(Utente nuovo) {
         data.add(nuovo);
     }
-    */
+
     public void logout(ActionEvent event) throws IOException {
         SceneHandler.getInstance().changeScene(event, "../view/LoginScene.fxml");
     }
 }
+

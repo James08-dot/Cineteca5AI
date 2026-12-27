@@ -137,11 +137,11 @@
             </HBox>
             <SplitPane dividerPositions="0.7633495145631067" orientation="VERTICAL" prefHeight="668.0" prefWidth="798.0">
                <items>
-                  <TableView prefHeight="200.0" prefWidth="200.0">
+                  <TableView fx:id="utentiTable" prefHeight="200.0" prefWidth="200.0">
                      <columns>
-                        <TableColumn prefWidth="75.0" text="codice utente" />
-                        <TableColumn prefWidth="75.0" text="username" />
-                        <TableColumn prefWidth="75.0" text="ruolo" />
+                        <TableColumn fx:id="colCodice" prefWidth="75.0" text="codice utente" />
+                        <TableColumn fx:id="colUsername" prefWidth="75.0" text="username" />
+                        <TableColumn fx:id="colRuolo" prefWidth="75.0" text="ruolo" />
                      </columns>
                      <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

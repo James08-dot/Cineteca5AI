@@ -49,6 +49,7 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
         if (!copiaFile.exists()) return new ArrayList<>();
         List<Copia> tmp = new ArrayList<>();
         try(BufferedReader reader = new BufferedReader(new FileReader(copiaFile, StandardCharsets.UTF_8))) {
+            reader.readLine();
             String l;
             while((l = reader.readLine()) != null) {
                 l = reader.readLine();

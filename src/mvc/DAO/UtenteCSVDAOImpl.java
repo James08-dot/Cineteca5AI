@@ -1,5 +1,6 @@
 package mvc.DAO;
 
+import mvc.controller.PasswordHasher;
 import mvc.model.Utente;
 import mvc.model.enums.Ruolo;
 
@@ -65,6 +66,7 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
         if (!userFile.exists()) return new ArrayList<>();
         List<Utente> tmp = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(userFile, StandardCharsets.UTF_8))) {
+            reader.readLine();
             String l;
             while ((l = reader.readLine()) != null) {
                 String[] data = l.split(";");
@@ -78,6 +80,7 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
 
     private void writeAll(List<Utente> utenti) throws DAOException{
         try (PrintWriter writer = new PrintWriter(new FileWriter(userFile, StandardCharsets.UTF_8))) {
+            writer.println("codice;username;pwdHash;ruolo");
             for (Utente u : utenti) {
                 writer.println(format(u));
             }
@@ -89,7 +92,7 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
     private String format(Utente utente) {
         return utente.getCodice()+";"+
                 utente.getUsername()+";"+
-                utente.getPwdHash()+";"+
+                PasswordHasher.getInstance().hashHex(utente.getPwdHash())+";"+
                 utente.getRuolo().name();
     }
 }
