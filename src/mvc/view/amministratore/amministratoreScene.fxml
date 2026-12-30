@@ -62,17 +62,17 @@
                   <Insets bottom="15.0" />
                </VBox.margin>
             </Label>
-            <Button mnemonicParsing="false" onAction="#aggiungiUtenteUI" prefHeight="26.0" prefWidth="185.0" text="+ Nuovo utente">
+            <Button mnemonicParsing="false" onAction="#aggiungiUtente" prefHeight="26.0" prefWidth="185.0" text="+ Nuovo utente">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="185.0" text="Aggiorna Utente">
+            <Button mnemonicParsing="false" onAction="#aggiornaUtente" prefHeight="26.0" prefWidth="185.0" text="Aggiorna Utente">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="185.0" text="Elimina utente">
+            <Button mnemonicParsing="false" onAction="#rimuoviUtente" prefHeight="26.0" prefWidth="185.0" text="Elimina utente">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>

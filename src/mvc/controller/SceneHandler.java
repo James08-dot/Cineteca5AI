@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.MenuItem;
+import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -29,7 +30,7 @@ public class SceneHandler {
 
     }
 
-    public void changeScene(ActionEvent event, String path, String pageName) throws IOException {
+    public void cambiaScene(ActionEvent event, String path, String pageName) throws IOException {
         root = FXMLLoader.load(getClass().getResource(path));
         Object src = event.getSource();
         if (src instanceof Node n)
@@ -43,12 +44,23 @@ public class SceneHandler {
         stage.show();
     }
 
-    public void changeScene(ActionEvent event, String path) throws IOException {
-        changeScene(event,path,"CinetecaFX");
+    public void cambiaScene(ActionEvent event, String path) throws IOException {
+        cambiaScene(event,path,"CinetecaFX");
     }
 
     public void showDialog(String msg, AlertType type) {
         Alert alert = new Alert(type, msg);
         alert.show();
+    }
+
+    public void aggiungiShortcut(Scene scene, KeyCombination combo, Runnable action) {
+        if (scene == null || combo == null || action == null)
+            return;
+        scene.getAccelerators().put(combo, action);
+    }
+
+    public void aggiungiShortcut(KeyCombination combo, Runnable action) throws IOException{
+        if (this.scene != null)
+            aggiungiShortcut(this.scene, combo, action);
     }
 }

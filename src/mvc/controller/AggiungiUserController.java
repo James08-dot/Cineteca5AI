@@ -26,7 +26,8 @@ public class AggiungiUserController {
 
     public Utente aggiungi() {
         if (ruoloComboBox.getValue() == null) return null;
-        Utente nuovo = new Utente(usernameField.getText(), passwordField.getText(), ruoloComboBox.getValue());
+        String hash = PasswordHasher.getInstance().hashHex(passwordField.getText());
+        Utente nuovo = new Utente(usernameField.getText(), hash, ruoloComboBox.getValue());
         DAOFactory.getInstance().getUtenteDAO().insert(nuovo);
 
         Stage stage = (Stage) usernameField.getScene().getWindow();

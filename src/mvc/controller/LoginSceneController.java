@@ -28,10 +28,10 @@ public class LoginSceneController {
             return;
         }
         if (u.getRuolo() == Ruolo.AMMINISTRATORE) {
-            SceneHandler.getInstance().changeScene(event, "../view/amministratore/amministratoreScene.fxml", "CinetecaFX — Amministratore");
+            SceneHandler.getInstance().cambiaScene(event, "../view/amministratore/amministratoreScene.fxml", "CinetecaFX — Amministratore");
         }
         else if (u.getRuolo() == Ruolo.BIBLIOTECARIO) {
-            SceneHandler.getInstance().changeScene(event, "../view/bibliotecario/bibliotecarioScene.fxml", "CinetecaFX — Bibliotecario");
+            SceneHandler.getInstance().cambiaScene(event, "../view/bibliotecario/bibliotecarioScene.fxml", "CinetecaFX — Bibliotecario");
         }
     }
 

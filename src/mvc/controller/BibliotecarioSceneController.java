@@ -5,6 +5,6 @@ import java.io.IOException;
 
 public class BibliotecarioSceneController {
     public void logout(ActionEvent event) throws IOException {
-        SceneHandler.getInstance().changeScene(event, "../view/LoginScene.fxml");
+        SceneHandler.getInstance().cambiaScene(event, "../view/LoginScene.fxml");
     }
 }

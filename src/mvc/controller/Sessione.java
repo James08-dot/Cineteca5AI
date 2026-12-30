@@ -1,5 +1,7 @@
 package mvc.controller;
 
+import mvc.model.Utente;
+
 public class Sessione {
 
     private static Sessione instance;
@@ -13,14 +15,14 @@ public class Sessione {
     }
 
     private boolean keepLoggedIn;
-    private String username;
+    private Utente utente;
 
-    public void login(String username, boolean keepLoggedIn) {
-        this.username = username;
+    public void login(Utente utente, boolean keepLoggedIn) {
+        this.utente = utente;
         this.keepLoggedIn = keepLoggedIn;
     }
 
     public void logout() {
-        username = null;
+        utente = null;
     }
 }

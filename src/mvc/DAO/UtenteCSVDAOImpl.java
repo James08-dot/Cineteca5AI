@@ -91,7 +91,7 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
 
     private String format(Utente utente) {
         return utente.getUsername()+";"+
-                PasswordHasher.getInstance().hashHex(utente.getPwdHash())+";"+
+                utente.getPwdHash()+";"+
                 utente.getRuolo().name();
     }
 }

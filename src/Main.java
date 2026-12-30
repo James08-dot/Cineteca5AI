@@ -5,6 +5,10 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import mvc.DAO.*;
+import mvc.controller.DAOFactory;
+import mvc.controller.PasswordHasher;
+import mvc.model.Utente;
+import mvc.model.enums.Ruolo;
 
 public class Main extends Application {
 
@@ -19,5 +23,6 @@ public class Main extends Application {
 
     public static void main(String[] args) {
         launch();
+
     }
 }
