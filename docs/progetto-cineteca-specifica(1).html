@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progetto CineTeca – Specifica di progetto</title>
+<style>
+  :root { --ink:#1f2328; --quiet:#59636e; --line:#d0d7de; --accent:#1f6feb; --bg-soft:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); line-height: 1.55; max-width: 900px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .meta { color: var(--quiet); margin: 0 0 24px; }
+  nav { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px 20px; margin-bottom: 32px; }
+  nav ol { margin: 4px 0; padding-left: 24px; columns: 2; }
+  nav a { color: var(--accent); text-decoration: none; }
+  h2 { font-size: 1.4rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  p.sub { font-weight: 600; margin: 20px 0 8px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: .95rem; }
+  th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-soft); }
+  td:first-child { white-space: nowrap; }
+  table.wrap td:first-child { white-space: normal; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; background: var(--bg-soft); padding: 1px 4px; border-radius: 4px; }
+  pre { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  blockquote { margin: 12px 0; padding: 8px 16px; border-left: 4px solid var(--accent); background: var(--bg-soft); }
+  figure { margin: 16px 0; }
+  figure svg { width: 100%; height: auto; }
+  figcaption { color: var(--quiet); font-size: .9rem; text-align: center; }
+  li { margin: 2px 0; }
+  @media print { nav { display: none; } h2 { break-after: avoid; } table, pre, figure { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<h1>Progetto CineTeca – Specifica di progetto</h1>
+<p class="meta">Prof. Antonio D'Amore · IIS Belluzzi-Fioravanti · 13/12/2026</p>
+
+<nav>
+  <strong>Indice</strong>
+  <ol>
+    <li><a href="#s1">Introduzione</a></li>
+    <li><a href="#s2">Descrizione del sistema</a></li>
+    <li><a href="#s3">Modello dei dati</a></li>
+    <li><a href="#s4">Regole di business</a></li>
+    <li><a href="#s5">Requisiti funzionali</a></li>
+    <li><a href="#s6">Requisiti non funzionali</a></li>
+    <li><a href="#s7">Specifica delle operazioni</a></li>
+    <li><a href="#s8">Architettura</a></li>
+    <li><a href="#s9">Prodotti da consegnare</a></li>
+    <li><a href="#s10">Uso dell'IA: solo come revisore</a></li>
+  </ol>
+</nav>
+
+<h2 id="s1">1. Introduzione</h2>
+<p><strong>Scopo.</strong> Il gruppo progetta e realizza <strong>CineTeca</strong>, un'applicazione desktop in Java per gestire il catalogo e i prestiti di una cineteca, seguendo le fasi di un progetto di ingegneria del software: analisi, progettazione, implementazione, test e documentazione.</p>
+<p class="sub">Obiettivi didattici</p>
+<ul>
+  <li>Applicare il pattern architetturale <strong>MVC</strong> separando interfaccia, logica e dati.</li>
+  <li>Usare i design pattern <strong>DAO</strong> (accesso ai dati) e <strong>Singleton</strong> (risorse uniche dell'applicazione).</li>
+  <li>Rendere persistenti i dati <strong>su file</strong>, senza DBMS.</li>
+  <li>Costruire un'interfaccia grafica con <strong>Java Swing</strong>.</li>
+  <li>Produrre la documentazione tipica di un progetto reale.</li>
+  <li>Lavorare in team con un sistema di versionamento (<strong>Git</strong>).</li>
+</ul>
+<p class="sub">Vincoli tecnologici</p>
+<table>
+  <thead><tr><th>Voce</th><th>Vincolo</th></tr></thead>
+  <tbody>
+    <tr><td>Linguaggio</td><td>Java 17 o superiore</td></tr>
+    <tr><td>Interfaccia grafica</td><td>Java Swing</td></tr>
+    <tr><td>Persistenza</td><td>file di testo, nessun DBMS</td></tr>
+    <tr><td>Librerie</td><td>solo JDK standard (JUnit 5 ammesso per i test)</td></tr>
+    <tr><td>Versionamento</td><td>un repository Git per gruppo, commit di tutti i membri</td></tr>
+  </tbody>
+</table>
+<p><strong>Convenzioni del documento.</strong> Regole di business (RB), requisiti funzionali (RF) e non funzionali (RNF) hanno un identificativo univoco: ogni scelta di progetto, classe e test deve poter citare l'identificativo che soddisfa.</p>
+
+<h2 id="s2">2. Descrizione del sistema</h2>
+<p>La cineteca possiede un catalogo di film disponibili in più copie fisiche (DVD, Blu-ray, 4K UHD). I soci usano l'applicazione per consultare il catalogo, richiedere, rinnovare e restituire i prestiti; il Cineasta gestisce catalogo, copie e soci e consegna le copie richieste; l'amministratore gestisce gli utenti del sistema e i parametri generali.</p>
+<p class="sub">Attori</p>
+<table>
+  <thead><tr><th>Attore</th><th>Descrizione</th></tr></thead>
+  <tbody>
+    <tr><td>Utente generico</td><td>chiunque avvii l'applicazione senza essere autenticato</td></tr>
+    <tr><td>Socio</td><td>utente autenticato iscritto alla cineteca; usa l'applicazione per i propri prestiti</td></tr>
+    <tr><td>Cineasta</td><td>utente autenticato che gestisce film, copie, soci e richieste di prestito</td></tr>
+    <tr><td>Amministratore</td><td>ha tutte le funzioni del Cineasta; in più gestisce gli utenti e i parametri del sistema</td></tr>
+  </tbody>
+</table>
+<p>Gli attori sono in relazione di generalizzazione: Socio e Cineasta specializzano l'Utente generico, l'Amministratore specializza il Cineasta. Nel diagramma dei casi d'uso questa relazione va rappresentata con la freccia di generalizzazione UML. Ogni utente autenticato può inoltre modificare la propria password ed effettuare il logout (RF17).</p>
+<p class="sub">Attività per attore</p>
+<table>
+  <thead><tr><th>Attore</th><th>Attività</th><th>Requisito</th></tr></thead>
+  <tbody>
+    <tr><td>Utente generico</td><td>registrarsi come socio</td><td>RF01</td></tr>
+    <tr><td>Utente generico</td><td>autenticarsi</td><td>RF01</td></tr>
+    <tr><td>Utente generico</td><td>consultare il catalogo e la disponibilità delle copie</td><td>RF02</td></tr>
+    <tr><td>Socio</td><td>richiedere un prestito</td><td>RF03</td></tr>
+    <tr><td>Socio</td><td>annullare una richiesta non ancora consegnata</td><td>RF04</td></tr>
+    <tr><td>Socio</td><td>visualizzare i propri prestiti, le scadenze e lo storico</td><td>RF05</td></tr>
+    <tr><td>Socio</td><td>rinnovare un prestito</td><td>RF06</td></tr>
+    <tr><td>Socio</td><td>restituire un prestito</td><td>RF07</td></tr>
+    <tr><td>Socio</td><td>modificare il proprio profilo</td><td>RF08</td></tr>
+    <tr><td>Cineasta</td><td>gestire film e registi</td><td>RF09</td></tr>
+    <tr><td>Cineasta</td><td>gestire le copie</td><td>RF10</td></tr>
+    <tr><td>Cineasta</td><td>gestire i soci</td><td>RF11</td></tr>
+    <tr><td>Cineasta</td><td>consegnare o rifiutare le richieste di prestito</td><td>RF12</td></tr>
+    <tr><td>Cineasta</td><td>registrare una restituzione allo sportello</td><td>RF07</td></tr>
+    <tr><td>Cineasta</td><td>controllare prestiti aperti e scaduti, storico, esportazione</td><td>RF13–RF15</td></tr>
+    <tr><td>Amministratore</td><td>gestire utenti e parametri di sistema</td><td>RF16</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s3">3. Modello dei dati</h2>
+<p>Il modello comprende sette entità; gli attributi elencati sono il minimo richiesto e il gruppo può aggiungerne altri motivandoli.</p>
+<table>
+  <thead><tr><th>Entità</th><th>Attributi minimi</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>Film</td><td>codice, titolo, anno, durata (min), genere, regista, trama, classificazione per età</td><td>un film ha 0..n copie</td></tr>
+    <tr><td>Regista</td><td>codice, nome, cognome, nazionalità, anno di nascita</td><td>un regista dirige 1..n film</td></tr>
+    <tr><td>Genere</td><td>enum: AZIONE, COMMEDIA, DRAMMATICO, FANTASCIENZA, HORROR, ANIMAZIONE, DOCUMENTARIO, …</td><td>usare un <code>enum</code> Java</td></tr>
+    <tr><td>Copia</td><td>codice inventario, film, supporto, stato</td><td>supporto: DVD, BLU_RAY, UHD_4K; stato: DISPONIBILE, PRENOTATA, IN_PRESTITO, DANNEGGIATA</td></tr>
+    <tr><td>Socio</td><td>tessera, nome, cognome, email, telefono, data iscrizione, attivo</td><td>un socio ha al massimo N prestiti aperti (RB01)</td></tr>
+    <tr><td>Prestito</td><td>codice, copia, socio, stato, data richiesta, data consegna, data scadenza, data restituzione, rinnovato (sì/no)</td><td>stato: RICHIESTO, IN_CORSO, RESTITUITO, ANNULLATO, RIFIUTATO</td></tr>
+    <tr><td>Utente</td><td>username, password (hash), ruolo, tessera</td><td>ruolo: SOCIO, Cineasta, AMMINISTRATORE; tessera valorizzata solo per il ruolo SOCIO</td></tr>
+  </tbody>
+</table>
+<p class="sub">Ciclo di vita di un prestito</p>
+<table>
+  <thead><tr><th>Stato</th><th>Come si raggiunge</th><th>Stato della copia</th></tr></thead>
+  <tbody>
+    <tr><td>RICHIESTO</td><td>il socio richiede una copia disponibile</td><td>PRENOTATA</td></tr>
+    <tr><td>IN_CORSO</td><td>il Cineasta consegna la copia; si fissano data consegna e scadenza</td><td>IN_PRESTITO</td></tr>
+    <tr><td>RESTITUITO</td><td>il socio o il Cineasta registra la restituzione</td><td>DISPONIBILE</td></tr>
+    <tr><td>ANNULLATO</td><td>il socio annulla la richiesta prima della consegna</td><td>DISPONIBILE</td></tr>
+    <tr><td>RIFIUTATO</td><td>il Cineasta rifiuta la richiesta</td><td>DISPONIBILE</td></tr>
+  </tbody>
+</table>
+<p>Un prestito è <strong>aperto</strong> se è RICHIESTO o IN_CORSO; è <strong>scaduto</strong> se è IN_CORSO e la data odierna supera la data di scadenza.</p>
+
+<h2 id="s4">4. Regole di business</h2>
+<p>Le regole valgono in ogni punto dell'applicazione e vanno verificate prima di ogni salvataggio.</p>
+<table>
+  <thead><tr><th>ID</th><th>Regola</th></tr></thead>
+  <tbody>
+    <tr><td>RB01</td><td>Un socio può avere al massimo N prestiti aperti (RICHIESTO o IN_CORSO); N è un parametro di sistema (valore iniziale 3)</td></tr>
+    <tr><td>RB02</td><td>La durata di un prestito è un parametro di sistema (valore iniziale 7 giorni) e decorre dalla data di consegna</td></tr>
+    <tr><td>RB03</td><td>Si può richiedere solo una copia DISPONIBILE; una copia PRENOTATA, IN_PRESTITO o DANNEGGIATA non può essere richiesta</td></tr>
+    <tr><td>RB04</td><td>Un socio non attivo o con almeno un prestito scaduto non può fare nuove richieste né rinnovare</td></tr>
+    <tr><td>RB05</td><td>Un film non può essere eliminato se ha copie prenotate o in prestito; un socio non può essere eliminato se ha prestiti aperti (si disattiva)</td></tr>
+    <tr><td>RB06</td><td>I codici (film, copia, tessera, prestito) sono generati automaticamente e univoci</td></tr>
+    <tr><td>RB07</td><td>Un prestito IN_CORSO può essere rinnovato una sola volta, prima della scadenza: la scadenza si sposta in avanti della durata standard</td></tr>
+    <tr><td>RB08</td><td>Una richiesta può essere annullata dal socio solo finché è nello stato RICHIESTO</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s5">5. Requisiti funzionali</h2>
+<p>Tutti i requisiti sono obbligatori; la colonna Attore indica chi può eseguire la funzione.</p>
+<table class="wrap">
+  <thead><tr><th>ID</th><th>Requisito</th><th>Attore</th><th>Regole</th></tr></thead>
+  <tbody>
+    <tr><td>RF01</td><td>Registrazione e login con username e password; le funzioni disponibili dipendono dal ruolo. Chi si registra diventa socio: il sistema crea il socio (con tessera) e il suo utente con ruolo SOCIO. Al primo avvio, se non esistono utenti, il sistema chiede di creare l'account amministratore</td><td>Utente generico</td><td>RB06</td></tr>
+    <tr><td>RF02</td><td>Ricercare film per titolo (anche parziale), genere, regista, anno; per ogni film mostrare il numero di copie disponibili per supporto</td><td>Utente generico</td><td>—</td></tr>
+    <tr><td>RF03</td><td>Richiedere il prestito di una copia disponibile</td><td>Socio</td><td>RB01, RB03, RB04</td></tr>
+    <tr><td>RF04</td><td>Annullare una propria richiesta non ancora consegnata</td><td>Socio</td><td>RB08</td></tr>
+    <tr><td>RF05</td><td>Visualizzare i propri prestiti aperti con le scadenze, evidenziando quelli scaduti, e il proprio storico</td><td>Socio</td><td>—</td></tr>
+    <tr><td>RF06</td><td>Rinnovare un proprio prestito in corso</td><td>Socio</td><td>RB04, RB07</td></tr>
+    <tr><td>RF07</td><td>Registrare la restituzione di un prestito: il socio per i propri prestiti, il Cineasta per qualsiasi prestito allo sportello</td><td>Socio, Cineasta</td><td>—</td></tr>
+    <tr><td>RF08</td><td>Modificare i propri dati di contatto (email, telefono)</td><td>Socio</td><td>—</td></tr>
+    <tr><td>RF09</td><td>Inserire, modificare, eliminare e visualizzare film (CRUD); il regista si sceglie da un elenco e, se manca, si inserisce</td><td>Cineasta</td><td>RB05, RB06</td></tr>
+    <tr><td>RF10</td><td>Gestire le copie di un film: aggiunta, cambio stato (es. DANNEGGIATA), eliminazione</td><td>Cineasta</td><td>RB06</td></tr>
+    <tr><td>RF11</td><td>Visualizzare, modificare e disattivare i soci</td><td>Cineasta</td><td>RB05</td></tr>
+    <tr><td>RF12</td><td>Visualizzare le richieste in attesa e consegnarle o rifiutarle</td><td>Cineasta</td><td>RB02, RB03</td></tr>
+    <tr><td>RF13</td><td>Visualizzare in tabella tutti i prestiti aperti e, evidenziati, quelli scaduti</td><td>Cineasta</td><td>—</td></tr>
+    <tr><td>RF14</td><td>Visualizzare lo storico prestiti di un socio e di un film</td><td>Cineasta</td><td>—</td></tr>
+    <tr><td>RF15</td><td>Esportare il catalogo in CSV</td><td>Cineasta</td><td>—</td></tr>
+    <tr><td>RF16</td><td>Gestire gli utenti (creare bibliotecari, disattivare account) e i parametri di sistema (max prestiti, durata prestito)</td><td>Amministratore</td><td>RB01, RB02</td></tr>
+    <tr><td>RF17</td><td>Modificare la propria password ed effettuare il logout</td><td>Socio, Cineasta, Amministratore</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s6">6. Requisiti non funzionali</h2>
+<table>
+  <thead><tr><th>ID</th><th>Requisito</th></tr></thead>
+  <tbody>
+    <tr><td>RNF01</td><td>Architettura MVC: nessuna classe della View accede direttamente ai file o ai DAO</td></tr>
+    <tr><td>RNF02</td><td>Persistenza su file: i dati sopravvivono alla chiusura dell'applicazione</td></tr>
+    <tr><td>RNF03</td><td>All'avvio, se i file mancano, vengono creati vuoti senza errori</td></tr>
+    <tr><td>RNF04</td><td>Validazione di tutti gli input con messaggi chiari (<code>JOptionPane</code>), nessuna eccezione mostrata all'utente</td></tr>
+    <tr><td>RNF05</td><td>Password salvate come hash SHA-256, mai in chiaro</td></tr>
+    <tr><td>RNF06</td><td>Codice commentato con Javadoc sulle classi e i metodi pubblici; nomi in inglese o italiano, ma coerenti</td></tr>
+    <tr><td>RNF07</td><td>Interfaccia usabile: tabelle ordinabili (<code>JTable</code> con <code>TableRowSorter</code>), menu e scorciatoie da tastiera</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s7">7. Specifica delle operazioni</h2>
+<p>Ogni requisito funzionale va descritto con la scheda seguente; l'operazione "Richiedere prestito" è fornita come modello.</p>
+<p class="sub">OP03 – Richiedere prestito</p>
+<table>
+  <thead><tr><th>Campo</th><th>Contenuto</th></tr></thead>
+  <tbody>
+    <tr><td>Requisito</td><td>RF03</td></tr>
+    <tr><td>Attore primario</td><td>Socio</td></tr>
+    <tr><td>Precondizioni</td><td>il socio è autenticato</td></tr>
+    <tr><td>Postcondizioni</td><td>il prestito è salvato su file nello stato RICHIESTO; la copia è PRENOTATA</td></tr>
+    <tr><td>Regole applicate</td><td>RB01, RB03, RB04, RB06</td></tr>
+  </tbody>
+</table>
+<p class="sub">Scenario principale</p>
+<ol>
+  <li>Il socio cerca un film nel catalogo per titolo, genere, regista o anno.</li>
+  <li>Il sistema mostra i film trovati con il numero di copie disponibili per supporto.</li>
+  <li>Il socio seleziona il film e il supporto desiderato e preme "Richiedi prestito".</li>
+  <li>Il sistema verifica che il socio sia attivo, senza prestiti scaduti e sotto il limite (RB01, RB04).</li>
+  <li>Il sistema assegna una copia DISPONIBILE del supporto scelto (RB03), crea il prestito RICHIESTO con la data di richiesta e mette la copia in stato PRENOTATA.</li>
+  <li>Il sistema mostra al socio il codice del prestito e l'indicazione di ritirare la copia allo sportello.</li>
+</ol>
+<p class="sub">Scenari alternativi</p>
+<ul>
+  <li><strong>4a.</strong> Socio non attivo, con prestiti scaduti o al limite: messaggio con il motivo, l'operazione termina.</li>
+  <li><strong>5a.</strong> Nessuna copia disponibile per il supporto scelto: il sistema lo segnala e mostra la prima data di scadenza prevista tra le copie in prestito.</li>
+  <li><strong>5b.</strong> Errore di scrittura su file: messaggio all'utente, nessuna modifica parziale ai dati (né prestito né stato della copia).</li>
+</ul>
+
+<h2 id="s8">8. Architettura</h2>
+<p>L'applicazione è organizzata a strati: la View chiama solo i Controller, i Controller usano il Model e le interfacce DAO, e solo le implementazioni DAO accedono ai file.</p>
+
+<figure>
+<svg viewBox="0 0 760 456" role="img" aria-label="La View parla solo con i Controller; solo i DAO leggono e scrivono i file" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+  <defs>
+    <marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8c959f"/></marker>
+  </defs>
+  <text x="24" y="30" font-size="15" font-weight="600" fill="#1f2328">La View parla solo con i Controller; solo i DAO leggono e scrivono i file</text>
+  <g fill="none" stroke="#8c959f" stroke-width="1.25">
+    <path d="M254 112V136" marker-end="url(#arch-arrow)"/>
+    <path d="M254 192V216" marker-end="url(#arch-arrow)"/>
+    <path d="M254 272V296" marker-end="url(#arch-arrow)"/>
+    <path d="M254 352V376" marker-end="url(#arch-arrow)"/>
+    <path d="M516 324H484" marker-end="url(#arch-arrow)"/>
+    <path d="M516 404H484" marker-end="url(#arch-arrow)"/>
+  </g>
+  <g fill="none" stroke="#8c959f" stroke-width="1" stroke-dasharray="4 4">
+    <path d="M516 164H484"/>
+    <path d="M516 244H484"/>
+  </g>
+  <g fill="none" stroke="#8c959f" stroke-width="1.25">
+    <rect x="24" y="56" width="460" height="56" rx="8"/>
+    <rect x="24" y="136" width="460" height="56" rx="8"/>
+    <rect x="24" y="216" width="460" height="56" rx="8"/>
+    <rect x="24" y="376" width="460" height="56" rx="8"/>
+    <rect x="516" y="136" width="220" height="136" rx="8"/>
+    <rect x="516" y="296" width="220" height="136" rx="8"/>
+  </g>
+  <rect x="24" y="296" width="460" height="56" rx="8" fill="#1f6feb" fill-opacity="0.12" stroke="#1f6feb" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="254" y="80" font-weight="600" fill="#1f2328">View (Swing)</text>
+    <text x="254" y="100" font-size="11.5" fill="#59636e">JFrame, JPanel, JDialog, TableModel: solo componenti grafici</text>
+    <text x="254" y="160" font-weight="600" fill="#1f2328">Controller</text>
+    <text x="254" y="180" font-size="11.5" fill="#59636e">riceve gli eventi, valida gli input, applica le regole RB, aggiorna la View</text>
+    <text x="254" y="240" font-weight="600" fill="#1f2328">Interfacce DAO</text>
+    <text x="254" y="260" font-size="11.5" fill="#59636e">GenericDAO, FilmDAO, SocioDAO, PrestitoDAO, ...</text>
+    <text x="254" y="320" font-weight="600" fill="#1f2328">Implementazioni DAO su file</text>
+    <text x="254" y="340" font-size="11.5" fill="#1f2328">FilmDAOFile, SocioDAOFile, ...: le uniche classi che leggono e scrivono</text>
+    <text x="254" y="400" font-weight="600" fill="#1f2328">File di dati</text>
+    <text x="254" y="420" font-size="11.5" fill="#59636e">un file per entità + config.properties</text>
+    <text x="500" y="316" font-size="11.5" fill="#59636e">crea</text>
+    <text x="500" y="396" font-size="10.5" fill="#59636e">legge</text>
+  </g>
+  <text x="532" y="160" font-weight="600" fill="#1f2328">Model (POJO)</text>
+  <text x="532" y="180" font-size="11.5" fill="#1f2328">Film, Regista, Copia,</text>
+  <text x="532" y="196" font-size="11.5" fill="#1f2328">Socio, Prestito, Utente</text>
+  <text x="532" y="212" font-size="11.5" fill="#1f2328">+ enum Genere, Supporto,</text>
+  <text x="532" y="228" font-size="11.5" fill="#1f2328">StatoCopia, Ruolo</text>
+  <text x="532" y="256" font-size="11.5" fill="#59636e">usato da tutti gli strati</text>
+  <text x="532" y="320" font-weight="600" fill="#1f2328">Singleton (util)</text>
+  <text x="532" y="344" font-size="11.5" fill="#1f2328">DAOFactory: crea i DAO</text>
+  <text x="532" y="364" font-size="11.5" fill="#1f2328">Sessione: utente loggato</text>
+  <text x="532" y="408" font-size="11.5" fill="#1f2328">Config: config.properties</text>
+</svg>
+<figcaption>Architettura a strati · MVC + DAO + Singleton</figcaption>
+</figure>
+<p>Le frecce indicano chi chiama chi; il Model (linee tratteggiate) è condiviso da tutti gli strati.</p>
+
+<p class="sub">MVC</p>
+<ul>
+  <li><strong>Model:</strong> classi POJO con costruttori, getter/setter, <code>equals</code>/<code>hashCode</code> sulla chiave e <code>toString</code>; nessun riferimento a Swing.</li>
+  <li><strong>View:</strong> solo componenti Swing; espone metodi per leggere gli input e mostrare messaggi, e registra i listener forniti dal Controller.</li>
+  <li><strong>Controller:</strong> riceve gli eventi dalla View, valida gli input, applica le regole di business, invoca i DAO e aggiorna la View.</li>
+</ul>
+
+<p class="sub">DAO</p>
+<p>Ogni entità ha un'interfaccia DAO e un'implementazione su file. Cambiare il tipo di persistenza deve richiedere solo nuove classi DAO, senza modificare Controller e View. Gli errori di I/O sono incapsulati in una <code>DAOException</code>.</p>
+<pre><code>public interface GenericDAO&lt;T, K&gt; {
+    void insert(T t) throws DAOException;
+    void update(T t) throws DAOException;
+    void delete(K key) throws DAOException;
+    T findById(K key) throws DAOException;   // restituisce null se non trovato
+    List&lt;T&gt; findAll() throws DAOException;
+}
+
+public interface FilmDAO extends GenericDAO&lt;Film, String&gt; {
+    List&lt;Film&gt; findByTitolo(String parteTitolo) throws DAOException;
+    List&lt;Film&gt; findByGenere(Genere g) throws DAOException;
+}</code></pre>
+
+<p class="sub">Singleton</p>
+<table>
+  <thead><tr><th>Classe</th><th>Responsabilità</th></tr></thead>
+  <tbody>
+    <tr><td><code>DAOFactory</code></td><td>crea e restituisce un'unica istanza di ciascun DAO (<code>getFilmDAO()</code>, <code>getSocioDAO()</code>, …)</td></tr>
+    <tr><td><code>Config</code></td><td>legge e salva <code>config.properties</code> (max prestiti, durata, cartella dati)</td></tr>
+    <tr><td><code>Sessione</code></td><td>mantiene l'utente autenticato e il suo ruolo</td></tr>
+  </tbody>
+</table>
+<p>Ogni Singleton ha costruttore privato e metodo statico <code>getInstance()</code>.</p>
+
+<h2 id="s9">9. Prodotti da consegnare</h2>
+<p>Il gruppo consegna il link al repository Git, che deve contenere:</p>
+<ol>
+  <li><strong>Codice sorgente</strong> organizzato in package <code>model</code>, <code>view</code>, <code>controller</code>, <code>dao</code>, <code>util</code>, compilabile ed eseguibile seguendo il <code>README.md</code>.</li>
+  <li><strong>Documento di progetto</strong> con:
+    <ul>
+      <li>diagramma UML delle classi;</li>
+      <li>scheda di specifica per ogni requisito funzionale (modello della sezione 7);</li>
+      <li>formato dei file di persistenza: nome, colonne, separatore, esempio di riga;</li>
+      <li>motivazione delle scelte di implementazione dei Singleton.</li>
+    </ul>
+  </li>
+  <li><strong>Dati di esempio</strong> già caricati: almeno 30 film, 20 soci e 40 prestiti, di cui alcuni scaduti.</li>
+  <li><strong>Manuale utente</strong> breve, con uno screenshot per ogni finestra.</li>
+  <li><strong>Registro delle revisioni IA</strong> con i prompt allegati, secondo la sezione 10.</li>
+</ol>
+<p>La consegna si conclude con una presentazione orale del gruppo con demo dell'applicazione e domande individuali.</p>
+
+<h2 id="s10">10. Uso dell'intelligenza artificiale: solo come revisore</h2>
+<p>L'IA (ChatGPT, Claude, Gemini, Copilot, …) è ammessa <strong>solo come revisore</strong>: progetto, codice e documentazione sono scritti dagli studenti; l'IA può soltanto esaminare ciò che il gruppo ha già scritto e segnalare errori, casi non gestiti e possibili miglioramenti.</p>
+<table class="wrap">
+  <thead><tr><th>Consentito</th><th>Non consentito</th></tr></thead>
+  <tbody>
+    <tr><td>Chiedere di revisionare una classe scritta da te e di elencarne i problemi</td><td>Chiedere di scrivere una classe, un metodo o una finestra</td></tr>
+    <tr><td>Chiedere se il diagramma UML rispetta MVC e DAO</td><td>Chiedere di generare diagrammi UML, schede o manuali</td></tr>
+    <tr><td>Chiedere di spiegare un messaggio di errore o un concetto</td><td>Incollare nel progetto codice o testo prodotto dall'IA</td></tr>
+    <tr><td>Chiedere se i requisiti o le schede sono completi e coerenti</td><td>Chiedere di correggere il codice al posto tuo ("riscrivilo corretto")</td></tr>
+  </tbody>
+</table>
+<p><strong>Esempio di prompt ammesso:</strong></p>
+<blockquote>Ti incollo la classe <code>FilmDAOFile</code> che ho scritto. Fai da revisore: elenca errori, casi non gestiti e violazioni del pattern DAO, senza riscrivere il codice.</blockquote>
+<p><strong>Registro delle revisioni.</strong> Il file <code>docs/registro-ia.md</code> raccoglie una riga per ogni revisione richiesta:</p>
+<table class="wrap">
+  <thead><tr><th>N.</th><th>Data</th><th>Studente</th><th>Strumento</th><th>Cosa ho fatto revisionare</th><th>Prompt</th><th>Osservazioni dell'IA (sintesi)</th><th>Cosa ho deciso e modificato io</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>10/01</td><td>Rossi</td><td>ChatGPT</td><td>classe <code>FilmDAOFile</code></td><td><code>docs/prompt/01.md</code></td><td>file non chiuso in caso di eccezione; righe vuote non gestite</td><td>accolte entrambe: aggiunto try-with-resources, righe vuote ignorate</td></tr>
+  </tbody>
+</table>
+<p><strong>Prompt allegati.</strong> Nella cartella <code>docs/prompt/</code> va il testo completo di ogni conversazione: prompt e risposte, copiati integralmente o esportati, un file per conversazione, numerati come nel registro. I prompt non vanno riassunti né riscritti.</p>
+<p><strong>Tracciabilità nel codice.</strong> Le correzioni nate da una revisione sono scritte dallo studente e committate con un messaggio che inizia con <code>[rev-IA n. N]</code>, dove N è il numero nel registro.</p>
+<p><strong>Dichiarazione individuale.</strong> Alla consegna ogni studente indica in mezza pagina quali revisioni ha richiesto, quali osservazioni ha accolto o respinto e perché.</p>
+<p class="sub">Regole di valutazione</p>
+<ul>
+  <li>Codice o testi generati dall'IA, anche se dichiarati, sono considerati non svolti.</li>
+  <li>L'uso dell'IA non dichiarato nel registro incide negativamente sulla valutazione.</li>
+  <li>Il codice deve usare i costrutti visti in classe; costrutti non trattati (es. <code>Optional</code>, stream, lambda) sono indizio di codice non scritto dallo studente e vanno spiegati all'orale.</li>
+  <li>Nella presentazione orale ogni studente deve saper spiegare qualsiasi parte consegnata e ogni modifica nata da una revisione.</li>
+</ul>
+
+</body>
+</html>
