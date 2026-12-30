@@ -31,7 +31,6 @@ public class AmministratoreSceneController {
 
     private final ObservableList<Utente> data = FXCollections.observableArrayList();
     private final KeyCombination logoutShortcut = new KeyCodeCombination(KeyCode.ESCAPE);
-    private UtenteCSVDAOImpl utenti = DAOFactory.getInstance().getUtenteDAO();
 
     @FXML
     private void initialize() {
@@ -50,7 +49,8 @@ public class AmministratoreSceneController {
     }
 
     public void logout(ActionEvent event) throws IOException {
-        SceneHandler.getInstance().cambiaScene(event, "../view/LoginScene.fxml");
+        SceneHandler.getInstance().cambiaScene(event, "../view/LoginScene.fxml", "CinetecaFX — Login");
+        Sessione.getInstance().logout();
     }
 
     public void aggiungiUtente(ActionEvent event) throws IOException {

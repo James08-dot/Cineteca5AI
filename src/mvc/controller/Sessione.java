@@ -14,15 +14,23 @@ public class Sessione {
     private Sessione() {
     }
 
-    private boolean keepLoggedIn;
-    private Utente utente;
+    private boolean autenticato;
+    private Utente utenteCorrente;
 
-    public void login(Utente utente, boolean keepLoggedIn) {
-        this.utente = utente;
-        this.keepLoggedIn = keepLoggedIn;
+    public void login(Utente utenteCorrente, boolean autenticato) {
+        this.utenteCorrente = utenteCorrente;
+        this.autenticato = autenticato;
     }
 
     public void logout() {
-        utente = null;
+        utenteCorrente = null;
+    }
+
+    public Utente getUtente() {
+        return utenteCorrente;
+    }
+
+    public boolean isAutenticato() {
+        return autenticato;
     }
 }

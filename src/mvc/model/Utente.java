@@ -6,11 +6,13 @@ public class Utente {
 
     private String username, pwdHash;
     private Ruolo ruolo;
+    private String tessera;
 
-    public Utente(String username, String pwdHash, Ruolo ruolo) {
+    public Utente(String username, String pwdHash, Ruolo ruolo, String tessera) {
         this.username = username.trim();
         this.pwdHash = pwdHash;
         this.ruolo = ruolo;
+        this.tessera = tessera;
     }
 
     public String getUsername() {
@@ -37,4 +39,11 @@ public class Utente {
         this.ruolo = ruolo;
     }
 
+    public String getTessera() {
+        return tessera;
+    }
+
+    public void setTessera(String tessera) {
+        this.tessera = tessera;
+    }
 }

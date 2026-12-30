@@ -20,7 +20,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mvc.controller.BibliotecarioSceneController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mvc.controller.CineastaSceneController">
    <top>
       <MenuBar>
          <menus>
@@ -43,10 +43,10 @@
             </Menu>
             <Menu mnemonicParsing="false" text="Catalogo">
                <items>
-                  <MenuItem fx:id="miFilm" mnemonicParsing="false" />
-                  <MenuItem fx:id="miRegisti" mnemonicParsing="false" />
+                  <MenuItem fx:id="miFilm" mnemonicParsing="false" text="text" />
+                  <MenuItem fx:id="miRegisti" mnemonicParsing="false" text="text" />
                   <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem fx:id="miRicerca" mnemonicParsing="false">
+                  <MenuItem fx:id="miRicerca" mnemonicParsing="false" text="text">
                      <accelerator>
                         <KeyCodeCombination alt="UP" code="F" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
                      </accelerator>
@@ -82,7 +82,7 @@
                   <Font name="System Bold" size="18.0" />
                </font>
             </Label>
-            <Label prefHeight="18.0" prefWidth="190.0" text="Ruolo: BIBLIOTECARIO" textFill="#676767">
+            <Label prefHeight="18.0" prefWidth="190.0" text="Ruolo: CINEASTA" textFill="#676767">
                <VBox.margin>
                   <Insets top="5.0" />
                </VBox.margin>
@@ -199,7 +199,6 @@
                     <columns>
                       <TableColumn prefWidth="75.0" text="codice" />
                       <TableColumn prefWidth="75.0" text="copia" />
-                        <TableColumn prefWidth="75.0" text="socio" />
                         <TableColumn prefWidth="75.0" text="film" />
                         <TableColumn prefWidth="75.0" text="data_scadenza" />
                         <TableColumn prefWidth="75.0" text="stato" />
