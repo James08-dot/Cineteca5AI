@@ -21,7 +21,7 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
 
     @Override
     public void insert(Utente utente) throws DAOException {
-        try (PrintWriter writer = new PrintWriter(new FileWriter(userFile, StandardCharsets.UTF_8), true)) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(userFile, StandardCharsets.UTF_8, true))) {
             writer.println(format(utente));
         } catch(IOException e) {
             throw new RuntimeException(e);
@@ -70,7 +70,7 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
             String l;
             while ((l = reader.readLine()) != null) {
                 String[] data = l.split(";");
-                tmp.add(new Utente(Integer.parseInt(data[0]), data[1], data[2], Ruolo.valueOf(data[3])));
+                tmp.add(new Utente(data[0], data[1], Ruolo.valueOf(data[2])));
             }
         } catch (IOException e) {
             return List.of();
@@ -80,7 +80,7 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
 
     private void writeAll(List<Utente> utenti) throws DAOException{
         try (PrintWriter writer = new PrintWriter(new FileWriter(userFile, StandardCharsets.UTF_8))) {
-            writer.println("codice;username;pwdHash;ruolo");
+            writer.println("username;pwdHash;ruolo");
             for (Utente u : utenti) {
                 writer.println(format(u));
             }
@@ -90,8 +90,7 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
     }
 
     private String format(Utente utente) {
-        return utente.getCodice()+";"+
-                utente.getUsername()+";"+
+        return utente.getUsername()+";"+
                 PasswordHasher.getInstance().hashHex(utente.getPwdHash())+";"+
                 utente.getRuolo().name();
     }

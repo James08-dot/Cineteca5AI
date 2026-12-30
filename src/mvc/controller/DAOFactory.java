@@ -8,11 +8,11 @@ public class DAOFactory {
     private static DAOFactory instance;
 
     private FilmDAO filmDAO;
-    private GenericDAO<Copia, Integer> copiaDAO;
-    private GenericDAO<Prestito, Integer> prestitoDAO;
-    private GenericDAO<Socio, String> socioDAO;
-    private GenericDAO<Utente, String> utenteDAO;
-    private GenericDAO<Regista, Integer> registaDAO;
+    private CopiaCSVDAOImpl copiaDAO;
+    private PrestitoCSVDAOImpl prestitoDAO;
+    private SocioCSVDAOImpl socioDAO;
+    private UtenteCSVDAOImpl utenteDAO;
+    private RegistaDAOImpl registaDAO;
 
     public static DAOFactory getInstance() {
         if (instance == null) instance = new DAOFactory();
@@ -28,27 +28,27 @@ public class DAOFactory {
         return filmDAO;
     }
 
-    public GenericDAO<Copia, Integer> getCopiaDAO() {
+    public CopiaCSVDAOImpl getCopiaDAO() {
         if (copiaDAO == null) copiaDAO = new CopiaCSVDAOImpl();
         return copiaDAO;
     }
 
-    public GenericDAO<Prestito, Integer> getPrestitoDAO() {
+    public PrestitoCSVDAOImpl getPrestitoDAO() {
         if (prestitoDAO == null) prestitoDAO = new PrestitoCSVDAOImpl();
         return prestitoDAO;
     }
 
-    public GenericDAO<Socio, String> getSocioDAO() {
+    public SocioCSVDAOImpl getSocioDAO() {
         if (socioDAO == null) socioDAO = new SocioCSVDAOImpl();
         return socioDAO;
     }
 
-    public GenericDAO<Utente, String> getUtenteDAO() {
+    public UtenteCSVDAOImpl getUtenteDAO() {
         if (utenteDAO == null) utenteDAO = new UtenteCSVDAOImpl();
         return utenteDAO;
     }
 
-    public GenericDAO<Regista, Integer> getRegistaDAO() {
+    public RegistaDAOImpl getRegistaDAO() {
         if (registaDAO == null) registaDAO = new RegistaDAOImpl();
         return registaDAO;
     }

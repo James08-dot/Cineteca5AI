@@ -4,23 +4,13 @@ import mvc.model.enums.Ruolo;
 
 public class Utente {
 
-    private int codice;
     private String username, pwdHash;
     private Ruolo ruolo;
 
-    public Utente(int codice, String username, String pwdHash, Ruolo ruolo) {
-        this.codice = codice;
+    public Utente(String username, String pwdHash, Ruolo ruolo) {
         this.username = username.trim();
         this.pwdHash = pwdHash;
         this.ruolo = ruolo;
-    }
-
-    public int getCodice() {
-        return codice;
-    }
-
-    public void setCodice(int codice) {
-        this.codice = codice;
     }
 
     public String getUsername() {

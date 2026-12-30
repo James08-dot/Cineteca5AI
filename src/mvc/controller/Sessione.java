@@ -10,6 +10,17 @@ public class Sessione {
     }
 
     private Sessione() {
+    }
 
+    private boolean keepLoggedIn;
+    private String username;
+
+    public void login(String username, boolean keepLoggedIn) {
+        this.username = username;
+        this.keepLoggedIn = keepLoggedIn;
+    }
+
+    public void logout() {
+        username = null;
     }
 }
