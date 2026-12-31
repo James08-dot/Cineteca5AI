@@ -87,17 +87,17 @@
                   <Insets bottom="15.0" top="15.0" />
                </padding>
             </Separator>
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="185.0" text="Prestiti">
+            <Button mnemonicParsing="false" onAction="#switchToPrestiti" prefHeight="26.0" prefWidth="185.0" text="Prestiti">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="185.0" text="Catalogo">
+            <Button mnemonicParsing="false" onAction="#switchToCopie" prefHeight="26.0" prefWidth="185.0" text="Copie">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="185.0" text="Soci">
+            <Button mnemonicParsing="false" onAction="#switchToSoci" prefHeight="26.0" prefWidth="185.0" text="Soci">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
@@ -118,11 +118,11 @@
       </VBox>
    </left>
    <center>
-      <StackPane prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER" >
+      <StackPane fx:id="container" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
             <fx:include fx:id="prestitiView" source="prestitiPane.fxml" />
-            <fx:include fx:id="copieView" source="copiePane.fxml" managed="false" visible="false" />
-            <fx:include fx:id="sociView" source="sociPane.fxml" managed="false" visible="false" />
+            <fx:include fx:id="copieView" managed="false" source="copiePane.fxml" visible="false" />
+            <fx:include fx:id="sociView" managed="false" source="sociPane.fxml" visible="false" />
          </children>
       </StackPane>
    </center>
