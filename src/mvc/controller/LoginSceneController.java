@@ -23,16 +23,34 @@ public class LoginSceneController {
             return;
         }
         Utente u = auth(usernameField.getText(), pwdField.getText());
+
         if (u == null) {
+            errorLabel.setText("Username e/o password sono errati!");
+            return;
+        }
+
+        switch(u.getRuolo()){
+
+            case AMMINISTRATORE:
+                SceneHandler.getInstance().cambiaScene(event, "../view/amministratore/amministratoreScene.fxml", "CinetecaFX — Amministratore");
+                break;
+            case CINEASTA:
+                SceneHandler.getInstance().cambiaScene(event, "../view/cineasta/cineastaScene.fxml", "CinetecaFX — Cineasta");
+                break;
+            case SOCIO:
+                SceneHandler.getInstance().cambiaScene(event, "../view/socio/socioScene.fxml", "CinetecaFX — Socio");
+        }
+
+        /*if (u == null) {
             errorLabel.setText("Username e/o password sono errati!");
             return;
         }
         if (u.getRuolo() == Ruolo.AMMINISTRATORE) {
             SceneHandler.getInstance().cambiaScene(event, "../view/amministratore/amministratoreScene.fxml", "CinetecaFX — Amministratore");
         }
-        else if (u.getRuolo() == Ruolo.BIBLIOTECARIO) {
-            SceneHandler.getInstance().cambiaScene(event, "../view/bibliotecario/bibliotecarioScene.fxml", "CinetecaFX — Bibliotecario");
-        }
+        else if (u.getRuolo() == Ruolo.CINEASTA) {
+            SceneHandler.getInstance().cambiaScene(event, "../view/cineasta/cineastaScene.fxml", "CinetecaFX — Cineasta");
+        }*/
     }
 
     private Utente auth(String username, String passwd) {

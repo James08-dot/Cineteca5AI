@@ -1,6 +1,7 @@
 package mvc.model.enums;
 
 public enum Ruolo {
-    BIBLIOTECARIO,
-    AMMINISTRATORE
+    AMMINISTRATORE,
+    SOCIO,
+    CINEASTA
 }
