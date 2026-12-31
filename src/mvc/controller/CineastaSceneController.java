@@ -5,6 +5,6 @@ import java.io.IOException;
 
 public class CineastaSceneController {
     public void logout(ActionEvent event) throws IOException {
-        SceneHandler.getInstance().cambiaScene(event, "../view/LoginScene.fxml", "CinetecaFX — Login");
+        SceneHandler.getInstance().cambiaScene(event, "../view/ospiteScene.fxml");
     }
 }

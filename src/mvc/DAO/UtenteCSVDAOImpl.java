@@ -51,13 +51,13 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
     }
 
     @Override
-    public Optional<Utente> findById(String key) throws DAOException {
+    public Utente findById(String key) throws DAOException {
         List<Utente> tmp = findAll();
         for (Utente u : tmp) {
             if (u.getUsername().equals(key))
-                return Optional.of(u);
+                return u;
         }
-        return Optional.empty();
+        return null;
     }
 
     @Override

@@ -33,8 +33,8 @@ public class RegistaDAOImpl implements GenericDAO<Regista, Integer>{
     }
 
     @Override
-    public Optional<Regista> findById(Integer key) throws DAOException {
-        return Optional.of(registi.get(key));
+    public Regista findById(Integer key) throws DAOException {
+        return registi.get(key);
     }
 
     @Override

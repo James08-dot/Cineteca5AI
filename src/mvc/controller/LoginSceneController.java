@@ -13,7 +13,6 @@ public class LoginSceneController {
     @FXML TextField usernameField;
     @FXML PasswordField pwdField;
     @FXML CheckBox sessionCheckBox;
-    @FXML Label errorLabel;
 
     @FXML
     private void initialize() {
@@ -23,18 +22,16 @@ public class LoginSceneController {
             sessionCheckBox.setSelected(keep);
             usernameField.setText(sessione.getUtente().getUsername());
         }
-
     }
 
     public void login(ActionEvent event) throws IOException {
-        errorLabel.setText("");
         if (usernameField.getText().isEmpty() || pwdField.getText().isEmpty()) {
-            errorLabel.setText("Le credenziali sono vuote!");
+            SceneHandler.getInstance().showDialog("Le credenziali sono vuote!", Alert.AlertType.ERROR);
             return;
         }
         Utente u = auth(usernameField.getText(), pwdField.getText());
         if (u == null) {
-            errorLabel.setText("Username e/o password sono errati!");
+            SceneHandler.getInstance().showDialog("Username e/o password sono errati!", Alert.AlertType.ERROR);
             return;
         }
         switch (u.getRuolo()){
@@ -46,12 +43,17 @@ public class LoginSceneController {
         Sessione.getInstance().login(u, sessionCheckBox.isSelected());
     }
 
-    private Utente auth(String username, String passwd) {
-        Optional<Utente> opt = DAOFactory.getInstance().getUtenteDAO().findById(username);
-        if (opt.isEmpty()) return null;
+    public void sendToCreateAccountPage(ActionEvent event) throws IOException {
+        SceneHandler.getInstance().cambiaScene(event, "../view/creaAccountScene.fxml", "CinetecaFX — Crea nuovo account");
+    }
 
-        Utente u = opt.get();
+    private Utente auth(String username, String passwd) {
+        Utente u = DAOFactory.getInstance().getUtenteDAO().findById(username);
         boolean check = PasswordHasher.getInstance().verifyHash(passwd, u.getPwdHash());
         return check ? u : null;
+    }
+
+    public void goBack(ActionEvent event) throws IOException {
+        SceneHandler.getInstance().cambiaScene(event, "../view/ospiteScene.fxml");
     }
 }

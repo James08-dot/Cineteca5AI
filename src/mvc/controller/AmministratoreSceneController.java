@@ -15,19 +15,20 @@ import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import mvc.DAO.UtenteCSVDAOImpl;
 import mvc.model.Utente;
 import mvc.model.enums.Ruolo;
 
 import java.io.IOException;
 import java.util.List;
 
-public class AmministratoreSceneController {
+public class AmministratoreSceneController extends CineastaSceneController{
 
     //@FXML TextField searchbar;
     @FXML TableView<Utente> utentiTable;
     @FXML TableColumn<Utente, String> colUsername;
     @FXML TableColumn<Utente, Ruolo> colRuolo;
+
+    @FXML TextField maxPrestitiField, durataMaxField;
 
     private final ObservableList<Utente> data = FXCollections.observableArrayList();
     private final KeyCombination logoutShortcut = new KeyCodeCombination(KeyCode.ESCAPE);
@@ -44,12 +45,8 @@ public class AmministratoreSceneController {
         data.setAll(lista);
     }
 
-    public void aggiungiUtente(Utente nuovo) {
-        data.add(nuovo);
-    }
-
     public void logout(ActionEvent event) throws IOException {
-        SceneHandler.getInstance().cambiaScene(event, "../view/LoginScene.fxml", "CinetecaFX — Login");
+        SceneHandler.getInstance().cambiaScene(event, "../view/ospiteScene.fxml", "CinetecaFX");
         Sessione.getInstance().logout();
     }
 
@@ -102,5 +99,21 @@ public class AmministratoreSceneController {
         }
         DAOFactory.getInstance().getUtenteDAO().delete(selezionato.getUsername());
         setUtenti(DAOFactory.getInstance().getUtenteDAO().findAll());
+    }
+
+    public int getMaxPrestiti() {
+        try {
+            return Integer.parseInt(maxPrestitiField.getText());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    public int getDurataMax() {
+        try {
+            return Integer.parseInt(durataMaxField.getText());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 }

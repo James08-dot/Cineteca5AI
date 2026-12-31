@@ -34,14 +34,14 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
     }
 
     @Override
-    public Optional<Copia> findById(Integer key) throws DAOException {
-        if (key == null) return Optional.empty();
+    public Copia findById(Integer key) throws DAOException {
+        if (key == null) return null;
         List<Copia> tmp = findAll();
         for (Copia c : tmp) {
             if (c.getCodice_inventario() == key)
-                return Optional.of(c);
+                return c;
         }
-        return Optional.empty();
+        return null;
     }
 
     @Override
@@ -54,7 +54,9 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
             while((l = reader.readLine()) != null) {
                 l = reader.readLine();
                 String[] data = l.split(";");
-                Film film = DAOFactory.getInstance().getFilmDAO().findById(data[1]).orElseThrow(() -> new DAOException("Film non può essere null!"));
+                Film film = DAOFactory.getInstance().getFilmDAO().findById(data[1]);
+                if (film == null)
+                    new DAOException("Film non può essere null!");
                 tmp.add(new Copia(Integer.parseInt(data[0]), film, Supporto.valueOf(data[2]), Stato.valueOf(data[3])));
             }
         } catch(IOException e) {

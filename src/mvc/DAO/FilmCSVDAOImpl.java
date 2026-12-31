@@ -44,13 +44,13 @@ public class FilmCSVDAOImpl implements FilmDAO{
     }
 
     @Override
-    public Optional<Film> findById(String key) throws DAOException {
+    public Film findById(String key) throws DAOException {
         List<Film> tmp = findAll();
         for (Film f : tmp) {
             if (f.getCodice().equals(key))
-                return Optional.of(f);
+                return f;
         }
-        return Optional.empty();
+        return null;
     }
 
     @Override
@@ -63,8 +63,9 @@ public class FilmCSVDAOImpl implements FilmDAO{
                 l = reader.readLine();
                 String[] data = l.split(";");
                 Regista r = DAOFactory.getInstance().getRegistaDAO()
-                        .findById(Integer.parseInt(data[4]))
-                        .orElseThrow(() -> new DAOException("Regista non può essere null!"));
+                        .findById(Integer.parseInt(data[4]));
+                if (r == null)
+                    throw new DAOException("Regista non può essere null!");
                 tmp.add(new Film(data[0], data[1], data[2], Genere.valueOf(data[3]), r, data[5], data[6]));
             }
         } catch(IOException e) {
