@@ -1,10 +1,18 @@
 package mvc.DAO;
 
 import mvc.model.Prestito;
-import java.util.List;
-import java.util.Optional;
 
-public class PrestitoCSVDAOImpl implements GenericDAO<Prestito, Integer>{
+import java.io.File;
+import java.util.List;
+
+public class PrestitoCSVDAOImpl implements GenericDAO<Prestito, Integer> {
+
+    private File prestitoFile;
+
+    public PrestitoCSVDAOImpl() {
+        prestitoFile = new File("data/prestiti.csv");
+    }
+
     @Override
     public void insert(Prestito prestito) throws DAOException {
 

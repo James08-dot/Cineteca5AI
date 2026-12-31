@@ -7,7 +7,6 @@ import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.io.*;
 
 public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{

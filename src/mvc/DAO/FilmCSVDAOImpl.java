@@ -12,11 +12,14 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class FilmCSVDAOImpl implements FilmDAO{
 
     private File filmFile;
+
+    public FilmCSVDAOImpl() {
+        filmFile = new File("data/film.csv");
+    }
 
     @Override
     public List<Film> findByTitolo(String parteTitolo) throws DAOException {

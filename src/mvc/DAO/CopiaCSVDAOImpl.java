@@ -12,11 +12,14 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
 
     private File copiaFile;
+
+    public CopiaCSVDAOImpl() {
+        copiaFile = new File("data/copie.csv");
+    }
 
     @Override
     public void insert(Copia copia) throws DAOException {
