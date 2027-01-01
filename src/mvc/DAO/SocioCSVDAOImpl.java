@@ -21,8 +21,8 @@ public class SocioCSVDAOImpl implements GenericDAO<Socio, String>{
     }
 
     @Override
-    public Optional<Socio> findById(String key) throws DAOException {
-        return Optional.empty();
+    public Socio findById(String key) throws DAOException {
+        return null;
     }
 
     @Override

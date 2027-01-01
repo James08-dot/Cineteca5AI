@@ -21,8 +21,8 @@ public class PrestitoCSVDAOImpl implements GenericDAO<Prestito, Integer>{
     }
 
     @Override
-    public Optional<Prestito> findById(Integer key) throws DAOException {
-        return Optional.empty();
+    public Prestito findById(Integer key) throws DAOException {
+        return null;
     }
 
     @Override
