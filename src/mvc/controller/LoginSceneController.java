@@ -33,7 +33,6 @@ public class LoginSceneController {
             return;
         }
         Utente u = auth(usernameField.getText(), pwdField.getText());
-
         if (u == null) {
             SceneHandler.getInstance().showDialog("Username e/o password sono errati!", Alert.AlertType.ERROR);
             return;
@@ -55,7 +54,10 @@ public class LoginSceneController {
     private Utente auth(String username, String passwd) {
         Utente u = DAOFactory.getInstance().getUtenteDAO().findById(username);
         boolean check = PasswordHasher.getInstance().verifyHash(passwd, u.getPwdHash());
-        return check ? u : null; // se vero ritorna u se falso ritorna null
+        if (u == null || u.getPwdHash() == null) {
+            return null;
+        }
+        return check ? u : null;
     }
 
     public void goBack(ActionEvent event) throws IOException {
