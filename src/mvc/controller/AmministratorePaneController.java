@@ -1,5 +1,9 @@
 package mvc.controller;
 
+import Singleton.Config;
+import Singleton.DAOFactory;
+import Singleton.SceneHandler;
+import Singleton.Sessione;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -21,7 +25,7 @@ import mvc.model.enums.Ruolo;
 import java.io.IOException;
 import java.util.List;
 
-public class AmministratoreSceneController extends CineastaSceneController{
+public class AmministratorePaneController extends CineastaSceneController{
 
     //@FXML TextField searchbar;
     @FXML TableView<Utente> utentiTable;
@@ -33,8 +37,7 @@ public class AmministratoreSceneController extends CineastaSceneController{
     private final ObservableList<Utente> data = FXCollections.observableArrayList();
     private final KeyCombination logoutShortcut = new KeyCodeCombination(KeyCode.ESCAPE);
 
-    @FXML
-    private void initialize() {
+    @FXML @Override protected void initialize() {
         colUsername.setCellValueFactory(new PropertyValueFactory<>("username"));
         colRuolo.setCellValueFactory(new PropertyValueFactory<>("ruolo"));
         utentiTable.setItems(data);
@@ -115,5 +118,10 @@ public class AmministratoreSceneController extends CineastaSceneController{
         } catch (NumberFormatException e) {
             return 0;
         }
+    }
+
+    public void salvaConfig() {
+        Config.getInstance().set("max.prestiti", Integer.toString(getMaxPrestiti()));
+        Config.getInstance().set("max.durataGiorni", Integer.toString(getDurataMax()));
     }
 }

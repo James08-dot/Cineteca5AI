@@ -1,4 +1,4 @@
-package mvc.DAO;
+package DAO;
 
 import mvc.controller.DAOFactory;
 import mvc.model.Copia;

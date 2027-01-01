@@ -1,5 +1,7 @@
 package mvc.controller;
 
+import Singleton.DAOFactory;
+import Singleton.PasswordHasher;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;

@@ -1,11 +1,10 @@
-package mvc.DAO;
+package DAO;
 
 import mvc.model.Regista;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
 
 public class RegistaDAOImpl implements GenericDAO<Regista, Integer>{
 

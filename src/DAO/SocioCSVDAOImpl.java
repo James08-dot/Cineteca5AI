@@ -1,4 +1,4 @@
-package mvc.DAO;
+package DAO;
 
 import mvc.model.Copia;
 import mvc.model.Socio;
