@@ -102,8 +102,8 @@ public class AmministratorePaneController extends CineastaSceneController{
             return;
         }
 
-        if (Sessione.getInstance().getUtente() == selezionato) {
-            SceneHandler.getInstance().showDialog("Operazione non permesso!", Alert.AlertType.WARNING);
+        if (selezionato.getUsername().equals(Sessione.getInstance().getUtente().getUsername())) {
+            SceneHandler.getInstance().showDialog("Questa operazione è non permessa!", Alert.AlertType.WARNING);
             return;
         }
 
