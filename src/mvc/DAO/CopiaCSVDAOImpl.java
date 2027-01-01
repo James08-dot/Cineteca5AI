@@ -12,11 +12,14 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
 
     private File copiaFile;
+
+    public CopiaCSVDAOImpl() {
+        copiaFile = new File("data/copie.csv");
+    }
 
     @Override
     public void insert(Copia copia) throws DAOException {
@@ -84,9 +87,8 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
                 l = reader.readLine();
                 String[] data = l.split(";");
                 Film film = DAOFactory.getInstance().getFilmDAO().findById(data[1]);
-                if(film == null){
+                if (film == null)
                     new DAOException("Film non può essere null!");
-                }
                 tmp.add(new Copia(Integer.parseInt(data[0]), film, Supporto.valueOf(data[2]), Stato.valueOf(data[3])));
             }
         } catch(IOException e) {

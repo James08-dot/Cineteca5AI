@@ -2,6 +2,7 @@ package mvc.controller;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -15,7 +16,7 @@ import java.util.Optional;
 public class AggiornaUserController {
 
     @FXML
-    TextField usernameField;
+    TextField usernameField, tesseraField;
     @FXML
     PasswordField passwordField;
     @FXML
@@ -26,15 +27,31 @@ public class AggiornaUserController {
     @FXML
     private void initialize() {
         ruoloComboBox.setItems(FXCollections.observableArrayList(Ruolo.values()));
+        tesseraField.setVisible(false);
+        ruoloComboBox.valueProperty().addListener((ob, precedente, attuale) -> {
+            if (tesseraField != null) {
+                boolean isSocio = attuale == Ruolo.SOCIO;
+                tesseraField.setVisible(isSocio);
+                tesseraField.setManaged(isSocio);
+                if (!isSocio) tesseraField.clear();
+            }
+        });
     }
 
     public void aggiorna() {
         if (usernameField.getText().isEmpty())
             return;
 
+        if (ruoloComboBox.getValue() == Ruolo.SOCIO && tesseraField.getText().isEmpty()) {
+            SceneHandler.getInstance().showDialog("La tessera è vuota!", Alert.AlertType.ERROR);
+            return;
+        }
+
         String oldUsername = currentUtente.getUsername();
         currentUtente.setUsername(usernameField.getText());
         currentUtente.setRuolo(ruoloComboBox.getValue());
+        currentUtente.setTessera(tesseraField.getText());
+
         if (!passwordField.getText().isEmpty()) {
             String hash = PasswordHasher.getInstance().hashHex(passwordField.getText());
             currentUtente.setPwdHash(hash);

@@ -90,7 +90,7 @@
             <HBox alignment="CENTER_LEFT">
                <children>
                   <Label prefHeight="18.0" prefWidth="103.0" text="Max prestiti" />
-                  <TextField prefHeight="26.0" prefWidth="100.0" />
+                  <TextField fx:id="maxPrestitiField" alignment="CENTER_RIGHT" prefHeight="26.0" prefWidth="100.0" text="3" />
                </children>
                <VBox.margin>
                   <Insets top="10.0" />
@@ -99,7 +99,7 @@
             <HBox alignment="CENTER_LEFT">
                <children>
                   <Label prefHeight="18.0" prefWidth="148.0" text="Durata massima" />
-                  <TextField prefHeight="26.0" prefWidth="100.0">
+                  <TextField fx:id="durataMaxField" alignment="CENTER_RIGHT" prefHeight="26.0" prefWidth="100.0" text="7">
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>

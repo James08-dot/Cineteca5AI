@@ -14,7 +14,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("mvc/view/loginScene.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("mvc/view/ospiteScene.fxml"));
         Scene mainScene = new Scene(root);
         stage.setTitle("CinetecaFX");
         stage.setScene(mainScene);

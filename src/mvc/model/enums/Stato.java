@@ -1,5 +1,9 @@
 package mvc.model.enums;
 
 public enum Stato {
-    DISPONIBILE, IN_PRESTITO, DANNEGGIATA
+    RICHIESTO,
+    IN_CORSO,
+    RESTITUITO,
+    ANNULLATO,
+    RIFIUTATO
 }

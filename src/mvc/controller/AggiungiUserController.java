@@ -2,7 +2,6 @@ package mvc.controller;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -13,7 +12,7 @@ import mvc.model.enums.Ruolo;
 public class AggiungiUserController {
 
     @FXML
-    TextField usernameField;
+    TextField usernameField, tesseraField;
     @FXML
     PasswordField passwordField;
     @FXML
@@ -22,12 +21,21 @@ public class AggiungiUserController {
     @FXML
     private void initialize() {
         ruoloComboBox.setItems(FXCollections.observableArrayList(Ruolo.values()));
+        tesseraField.setVisible(false);
+        ruoloComboBox.valueProperty().addListener((ob, precedente, attuale) -> {
+            if (tesseraField != null) {
+                boolean isSocio = attuale == Ruolo.SOCIO;
+                tesseraField.setVisible(isSocio);
+                tesseraField.setManaged(isSocio);
+                if (!isSocio) tesseraField.clear();
+            }
+        });
     }
 
     public Utente aggiungi() {
         if (ruoloComboBox.getValue() == null) return null;
         String hash = PasswordHasher.getInstance().hashHex(passwordField.getText());
-        Utente nuovo = new Utente(usernameField.getText(), hash, ruoloComboBox.getValue());
+        Utente nuovo = new Utente(usernameField.getText(), hash, ruoloComboBox.getValue(), tesseraField.getText());
         DAOFactory.getInstance().getUtenteDAO().insert(nuovo);
 
         Stage stage = (Stage) usernameField.getScene().getWindow();

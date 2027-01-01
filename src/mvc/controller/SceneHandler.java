@@ -50,7 +50,8 @@ public class SceneHandler {
 
     public void showDialog(String msg, AlertType type) {
         Alert alert = new Alert(type, msg);
-        alert.show();
+        if (type == AlertType.CONFIRMATION) alert.showAndWait();
+        else alert.show();
     }
 
     public void aggiungiShortcut(Scene scene, KeyCombination combo, Runnable action) {

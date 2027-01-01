@@ -4,7 +4,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import mvc.model.Utente;
-import mvc.model.enums.Ruolo;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -14,49 +13,48 @@ public class LoginSceneController {
     @FXML TextField usernameField;
     @FXML PasswordField pwdField;
     @FXML CheckBox sessionCheckBox;
-    @FXML Label errorLabel;
+
+    @FXML
+    private void initialize() {
+        Sessione sessione = Sessione.getInstance();
+        boolean keep = sessione.isAutenticato();
+        if (keep) {
+            sessionCheckBox.setSelected(keep);
+            usernameField.setText(sessione.getUtente().getUsername());
+        }
+    }
 
     public void login(ActionEvent event) throws IOException {
-        errorLabel.setText("");
         if (usernameField.getText().isEmpty() || pwdField.getText().isEmpty()) {
-            errorLabel.setText("Le credenziali sono vuote!");
+            SceneHandler.getInstance().showDialog("Le credenziali sono vuote!", Alert.AlertType.ERROR);
             return;
         }
         Utente u = auth(usernameField.getText(), pwdField.getText());
 
         if (u == null) {
-            errorLabel.setText("Username e/o password sono errati!");
+            SceneHandler.getInstance().showDialog("Username e/o password sono errati!", Alert.AlertType.ERROR);
             return;
         }
-
-        switch(u.getRuolo()){
-
-            case AMMINISTRATORE:
-                SceneHandler.getInstance().cambiaScene(event, "../view/amministratore/amministratoreScene.fxml", "CinetecaFX — Amministratore");
-                break;
-            case CINEASTA:
-                SceneHandler.getInstance().cambiaScene(event, "../view/cineasta/cineastaScene.fxml", "CinetecaFX — Cineasta");
-                break;
-            case SOCIO:
-                SceneHandler.getInstance().cambiaScene(event, "../view/socio/socioScene.fxml", "CinetecaFX — Socio");
+        switch (u.getRuolo()){
+            case AMMINISTRATORE: SceneHandler.getInstance().cambiaScene(event, "../view/amministratore/amministratoreScene.fxml", "CinetecaFX — Amministratore"); break;
+            case CINEASTA: SceneHandler.getInstance().cambiaScene(event, "../view/cineasta/cineastaScene.fxml", "CinetecaFX — Cineasta"); break;
+            case SOCIO: SceneHandler.getInstance().cambiaScene(event, "../view/socio/socioScene.fxml", "CinetecaFX — Socio"); break;
         }
 
-        /*if (u == null) {
-            errorLabel.setText("Username e/o password sono errati!");
-            return;
-        }
-        if (u.getRuolo() == Ruolo.AMMINISTRATORE) {
-            SceneHandler.getInstance().cambiaScene(event, "../view/amministratore/amministratoreScene.fxml", "CinetecaFX — Amministratore");
-        }
-        else if (u.getRuolo() == Ruolo.CINEASTA) {
-            SceneHandler.getInstance().cambiaScene(event, "../view/cineasta/cineastaScene.fxml", "CinetecaFX — Cineasta");
-        }*/
+        Sessione.getInstance().login(u, sessionCheckBox.isSelected());
+    }
+
+    public void sendToCreateAccountPage(ActionEvent event) throws IOException {
+        SceneHandler.getInstance().cambiaScene(event, "../view/creaAccountScene.fxml", "CinetecaFX — Crea nuovo account");
     }
 
     private Utente auth(String username, String passwd) {
         Utente u = DAOFactory.getInstance().getUtenteDAO().findById(username);
-
         boolean check = PasswordHasher.getInstance().verifyHash(passwd, u.getPwdHash());
         return check ? u : null; // se vero ritorna u se falso ritorna null
+    }
+
+    public void goBack(ActionEvent event) throws IOException {
+        SceneHandler.getInstance().cambiaScene(event, "../view/ospiteScene.fxml");
     }
 }

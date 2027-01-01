@@ -1,8 +1,9 @@
 package mvc.DAO;
 
 import mvc.controller.DAOFactory;
-import mvc.model.*;
-import mvc.model.enums.Genere;
+import mvc.model.Copia;
+import mvc.model.Prestito;
+import mvc.model.Socio;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -11,9 +12,8 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
-public class PrestitoCSVDAOImpl implements GenericDAO<Prestito, Integer>{
+public class PrestitoCSVDAOImpl implements GenericDAO<Prestito, Integer> {
 
     private File prestitoFile;
 
@@ -64,11 +64,6 @@ public class PrestitoCSVDAOImpl implements GenericDAO<Prestito, Integer>{
 
     @Override
     public Prestito findById(Integer key) throws DAOException {
-        List<Prestito> tmp = findAll();
-        for (Prestito p : tmp) {
-            if (p.getCodice() == key)
-                return p;
-        }
         return null;
     }
 

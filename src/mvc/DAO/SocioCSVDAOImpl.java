@@ -1,10 +1,18 @@
 package mvc.DAO;
 
 import mvc.model.Socio;
-import java.util.List;
-import java.util.Optional;
 
-public class SocioCSVDAOImpl implements GenericDAO<Socio, String>{
+import java.io.File;
+import java.util.List;
+
+public class SocioCSVDAOImpl implements GenericDAO<Socio, String> {
+
+    private File socioFile;
+
+    public SocioCSVDAOImpl() {
+        socioFile = new File("data/soci.csv");
+    }
+
     @Override
     public void insert(Socio socio) throws DAOException {
 

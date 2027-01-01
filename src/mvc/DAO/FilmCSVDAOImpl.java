@@ -12,11 +12,14 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class FilmCSVDAOImpl implements FilmDAO{
 
     private File filmFile;
+
+    public FilmCSVDAOImpl() {
+        filmFile = new File("data/film.csv");
+    }
 
     @Override
     public List<Film> findByTitolo(String parteTitolo) throws DAOException {
@@ -107,9 +110,8 @@ public class FilmCSVDAOImpl implements FilmDAO{
                 String[] data = l.split(";");
                 Regista r = DAOFactory.getInstance().getRegistaDAO()
                         .findById(Integer.parseInt(data[4]));
-                if(r == null){
-                    new DAOException("Regista non può essere null!");
-                }
+                if (r == null)
+                    throw new DAOException("Regista non può essere null!");
                 tmp.add(new Film(data[0], data[1], data[2], Genere.valueOf(data[3]), r, data[5], data[6]));
             }
         } catch(IOException e) {

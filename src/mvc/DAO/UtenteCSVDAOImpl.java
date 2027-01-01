@@ -7,7 +7,6 @@ import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.io.*;
 
 public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
@@ -69,7 +68,9 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
             String l;
             while ((l = reader.readLine()) != null) {
                 String[] data = l.split(";");
-                tmp.add(new Utente(data[0], data[1], Ruolo.valueOf(data[2])));
+                if (Ruolo.valueOf(data[2]) == Ruolo.SOCIO)
+                    tmp.add(new Utente(data[0], data[1], Ruolo.valueOf(data[2]), data[3]));
+                else tmp.add(new Utente(data[0], data[1], Ruolo.valueOf(data[2]), ""));
             }
         } catch (IOException e) {
             return List.of();
@@ -79,7 +80,7 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
 
     private void writeAll(List<Utente> utenti) throws DAOException{
         try (PrintWriter writer = new PrintWriter(new FileWriter(userFile, StandardCharsets.UTF_8))) {
-            writer.println("username;pwdHash;ruolo");
+            writer.println("username;pwdHash;ruolo;tessera");
             for (Utente u : utenti) {
                 writer.println(format(u));
             }
@@ -91,6 +92,7 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
     private String format(Utente utente) {
         return utente.getUsername()+";"+
                 utente.getPwdHash()+";"+
-                utente.getRuolo().name();
+                utente.getRuolo().name()+";"+
+                utente.getTessera();
     }
 }
