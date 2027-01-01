@@ -1,4 +1,4 @@
-package mvc.controller;
+package Singleton;
 
 import mvc.model.Utente;
 
@@ -17,9 +17,8 @@ public class Sessione {
     private boolean autenticato;
     private Utente utenteCorrente;
 
-    public void login(Utente utenteCorrente, boolean autenticato) {
+    public void login(Utente utenteCorrente) {
         this.utenteCorrente = utenteCorrente;
-        this.autenticato = autenticato;
     }
 
     public void logout() {

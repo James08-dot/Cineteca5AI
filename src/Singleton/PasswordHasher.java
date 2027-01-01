@@ -1,4 +1,4 @@
-package mvc.controller;
+package Singleton;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

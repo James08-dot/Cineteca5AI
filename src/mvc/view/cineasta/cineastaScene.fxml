@@ -102,6 +102,7 @@
                   <Insets bottom="10.0" />
                </VBox.margin>
             </Button>
+            <Button fx:id="adminViewBtn" mnemonicParsing="false" onAction="#switchToAdmin" prefHeight="26.0" prefWidth="185.0" text="Admin" />
             <Region prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
             <Separator prefWidth="200.0">
                <padding>

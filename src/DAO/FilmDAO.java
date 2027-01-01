@@ -1,4 +1,4 @@
-package mvc.DAO;
+package DAO;
 
 import java.util.List;
 import mvc.model.Film;

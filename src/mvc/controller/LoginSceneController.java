@@ -1,12 +1,15 @@
 package mvc.controller;
 
+import Singleton.DAOFactory;
+import Singleton.PasswordHasher;
+import Singleton.SceneHandler;
+import Singleton.Sessione;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import mvc.model.Utente;
 
 import java.io.IOException;
-import java.util.Optional;
 
 public class LoginSceneController {
 
@@ -34,17 +37,18 @@ public class LoginSceneController {
             SceneHandler.getInstance().showDialog("Username e/o password sono errati!", Alert.AlertType.ERROR);
             return;
         }
-        switch (u.getRuolo()){
-            case AMMINISTRATORE: SceneHandler.getInstance().cambiaScene(event, "../view/amministratore/amministratoreScene.fxml", "CinetecaFX — Amministratore"); break;
-            case CINEASTA: SceneHandler.getInstance().cambiaScene(event, "../view/cineasta/cineastaScene.fxml", "CinetecaFX — Cineasta"); break;
-            case SOCIO: SceneHandler.getInstance().cambiaScene(event, "../view/socio/socioScene.fxml", "CinetecaFX — Socio"); break;
-        }
 
-        Sessione.getInstance().login(u, sessionCheckBox.isSelected());
+        Sessione.getInstance().login(u);
+
+        switch (u.getRuolo()){
+            case AMMINISTRATORE: SceneHandler.getInstance().cambiaScene(event, "/mvc/view/cineasta/cineastaScene.fxml", "CinetecaFX — Amministratore"); break;
+            case CINEASTA: SceneHandler.getInstance().cambiaScene(event, "/mvc/view/cineasta/cineastaScene.fxml", "CinetecaFX — Cineasta"); break;
+            case SOCIO: SceneHandler.getInstance().cambiaScene(event, "/mvc/view/socio/socioScene.fxml", "CinetecaFX — Socio"); break;
+        }
     }
 
     public void sendToCreateAccountPage(ActionEvent event) throws IOException {
-        SceneHandler.getInstance().cambiaScene(event, "../view/creaAccountScene.fxml", "CinetecaFX — Crea nuovo account");
+        SceneHandler.getInstance().cambiaScene(event, "/mvc/view/creaAccountScene.fxml", "CinetecaFX — Crea nuovo account");
     }
 
     private Utente auth(String username, String passwd) {
@@ -54,6 +58,6 @@ public class LoginSceneController {
     }
 
     public void goBack(ActionEvent event) throws IOException {
-        SceneHandler.getInstance().cambiaScene(event, "../view/ospiteScene.fxml");
+        SceneHandler.getInstance().cambiaScene(event, "/mvc/view/ospiteScene.fxml");
     }
 }

@@ -1,4 +1,4 @@
-package mvc.controller;
+package Singleton;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;

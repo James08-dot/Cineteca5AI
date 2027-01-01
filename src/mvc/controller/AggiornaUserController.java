@@ -1,5 +1,8 @@
 package mvc.controller;
 
+import Singleton.DAOFactory;
+import Singleton.PasswordHasher;
+import Singleton.SceneHandler;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -7,11 +10,9 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import mvc.DAO.UtenteCSVDAOImpl;
+import DAO.UtenteCSVDAOImpl;
 import mvc.model.Utente;
 import mvc.model.enums.Ruolo;
-
-import java.util.Optional;
 
 public class AggiornaUserController {
 

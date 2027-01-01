@@ -1,6 +1,6 @@
-package mvc.DAO;
+package DAO;
 
-import mvc.controller.DAOFactory;
+import Singleton.DAOFactory;
 import mvc.model.Film;
 import mvc.model.Regista;
 import mvc.model.enums.Genere;

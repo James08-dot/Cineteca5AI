@@ -1,11 +1,15 @@
 package mvc.controller;
 
+import Singleton.SceneHandler;
+import Singleton.Sessione;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
+import mvc.model.enums.Ruolo;
 
 import java.io.IOException;
 import java.net.URL;
@@ -15,19 +19,25 @@ public class CineastaSceneController {
 
     @FXML
     StackPane container;
-
+    @FXML
+    Button adminViewBtn;
     private final HashMap<String, Parent> cache = new HashMap<>();
     private final HashMap<String, Object> controllerCache = new HashMap<>();
 
-    private boolean isAdmin;
-
     @FXML
-    private void initialize() {
+    protected void initialize() {
         switchToPrestiti();
+        if (Sessione.getInstance().getUtente().getRuolo() == Ruolo.AMMINISTRATORE) {
+            adminViewBtn.setVisible(true);
+            adminViewBtn.setManaged(true);
+        } else {
+            adminViewBtn.setVisible(false);
+            adminViewBtn.setManaged(false);
+        }
     }
 
     public void logout(ActionEvent event) throws IOException {
-        SceneHandler.getInstance().cambiaScene(event, "../view/ospiteScene.fxml");
+        SceneHandler.getInstance().cambiaScene(event, "mvc/view/ospiteScene.fxml");
     }
 
     public void switchToPrestiti() {
@@ -40,6 +50,10 @@ public class CineastaSceneController {
 
     public void switchToSoci() {
         mostraView("../view/cineasta/sociPane.fxml");
+    }
+
+    public void switchToAdmin() {
+        mostraView("../view/amministratore/amministratorePane.fxml");
     }
 
     protected void mostraView(String fxmlPath) {
@@ -68,9 +82,5 @@ public class CineastaSceneController {
             child.setManaged(attiva);
         }
         view.toFront();
-    }
-
-    public void setIsAdmin(boolean isAdmin) {
-        this.isAdmin = isAdmin;
     }
 }
