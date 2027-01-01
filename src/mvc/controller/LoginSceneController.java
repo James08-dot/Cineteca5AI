@@ -54,6 +54,9 @@ public class LoginSceneController {
     private Utente auth(String username, String passwd) {
         Utente u = DAOFactory.getInstance().getUtenteDAO().findById(username);
         boolean check = PasswordHasher.getInstance().verifyHash(passwd, u.getPwdHash());
+        if (u == null || u.getPwdHash() == null) {
+            return null;
+        }
         return check ? u : null;
     }
 

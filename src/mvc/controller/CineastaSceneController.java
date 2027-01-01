@@ -8,6 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import mvc.model.enums.Ruolo;
 
@@ -21,11 +22,16 @@ public class CineastaSceneController {
     StackPane container;
     @FXML
     Button adminViewBtn;
+    @FXML
+    Label welcomeLabel, ruoloLabel;
+
     private final HashMap<String, Parent> cache = new HashMap<>();
     private final HashMap<String, Object> controllerCache = new HashMap<>();
 
     @FXML
     protected void initialize() {
+        welcomeLabel.setText("Benvenuto, "+Sessione.getInstance().getUtente().getUsername());
+        ruoloLabel.setText("Ruolo: "+Sessione.getInstance().getUtente().getRuolo());
         switchToPrestiti();
         if (Sessione.getInstance().getUtente().getRuolo() == Ruolo.AMMINISTRATORE) {
             adminViewBtn.setVisible(true);
@@ -37,7 +43,7 @@ public class CineastaSceneController {
     }
 
     public void logout(ActionEvent event) throws IOException {
-        SceneHandler.getInstance().cambiaScene(event, "mvc/view/ospiteScene.fxml");
+        SceneHandler.getInstance().cambiaScene(event, "/mvc/view/ospiteScene.fxml");
     }
 
     public void switchToPrestiti() {
@@ -84,3 +90,4 @@ public class CineastaSceneController {
         view.toFront();
     }
 }
+
