@@ -3,22 +3,20 @@ package DAO;
 import Singleton.DAOFactory;
 import mvc.model.Film;
 import mvc.model.Regista;
+import mvc.model.Utente;
 import mvc.model.enums.Genere;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
 public class FilmCSVDAOImpl implements FilmDAO{
 
-    private File filmFile;
+    private File catalogoFile;
 
     public FilmCSVDAOImpl() {
-        filmFile = new File("data/film.csv");
+        catalogoFile = new File("data/catalogo.csv");
     }
 
     @Override
@@ -33,17 +31,34 @@ public class FilmCSVDAOImpl implements FilmDAO{
 
     @Override
     public void insert(Film film) throws DAOException {
-
+        try (PrintWriter writer = new PrintWriter(new FileWriter(catalogoFile, StandardCharsets.UTF_8, true))) {
+            writer.println(format(film));
+        } catch(IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
     public void update(Film film) throws DAOException {
+        boolean updated = false;
+        List<Film> tmp = findAll();
+        for (int i = 0; i < tmp.size() && !updated; i++) {
+            if (tmp.get(i).getCodice().equals(film.getCodice())) {
+                tmp.set(i, film);
+                updated = true;
+            }
+        }
+        if (!updated) throw new DAOException("Utente non trovato");
 
+        writeAll(tmp);
     }
 
     @Override
     public void delete(String key) throws DAOException {
-
+        List<Film> tmp = findAll();
+        boolean removed = tmp.removeIf(u -> u.getCodice().equals(key));
+        if (!removed) throw new DAOException("Film non trovato");
+        writeAll(tmp);
     }
 
     @Override
@@ -58,9 +73,9 @@ public class FilmCSVDAOImpl implements FilmDAO{
 
     @Override
     public List<Film> findAll() throws DAOException {
-        if (!filmFile.exists()) return new ArrayList<>();
+        if (!catalogoFile.exists()) return new ArrayList<>();
         List<Film> tmp = new ArrayList<>();
-        try(BufferedReader reader = new BufferedReader(new FileReader(filmFile, StandardCharsets.UTF_8))) {
+        try(BufferedReader reader = new BufferedReader(new FileReader(catalogoFile, StandardCharsets.UTF_8))) {
             String l;
             while((l = reader.readLine()) != null) {
                 l = reader.readLine();
@@ -75,5 +90,26 @@ public class FilmCSVDAOImpl implements FilmDAO{
             return new ArrayList<>();
         }
         return tmp;
+    }
+
+    private void writeAll(List<Film> catalogo) throws DAOException{
+        try (PrintWriter writer = new PrintWriter(new FileWriter(catalogoFile, StandardCharsets.UTF_8))) {
+            writer.println("codice;titolo;durata min;genere;regista;trama;classificazione età");
+            for (Film f : catalogo) {
+                writer.println(format(f));
+            }
+        } catch (IOException e) {
+            throw new DAOException(e.getMessage());
+        }
+    }
+
+    private String format(Film film) {
+        return film.getCodice()+";"+
+                film.getTitolo()+";"+
+                film.getDurata_min()+";"+
+                film.getGenere().name()+";"+
+                film.getRegista().getCodice()+";"+
+                film.getTrama()+";"+
+                film.getClassificazione_eta();
     }
 }
