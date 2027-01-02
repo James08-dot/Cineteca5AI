@@ -23,18 +23,47 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
 
     @Override
     public void insert(Copia copia) throws DAOException {
-
+        List<Copia> copie = findAll();
+        for(Copia c : copie){
+            if(c.getCodice_inventario() == copia.getCodice_inventario()){
+                throw new DAOException("Copia già presente con codice "+copia.getCodice_inventario());
+            }
+        }
+        copie.add(copia);
     }
+    //MI SONO FATTO REVISIONARE DA CLAUDE E MI DICE CHE MANCA IL SALVATAGGIO DELLE AZIONI
 
     @Override
     public void update(Copia copia) throws DAOException {
-
+        if(copia == null){
+            throw new DAOException("Copia nulla");
+        }
+        List<Copia> copie = findAll();
+        for(int i = 0; i < copie.size(); i++){
+            if(copie.get(i).getCodice_inventario() == copia.getCodice_inventario()){
+                copie.set(i,copia);
+                return;
+            }
+        }
+        throw new DAOException("Nessuna copia con codice "+copia.getCodice_inventario());
     }
+    //MI SONO FATTO REVISIONARE DA CLAUDE E MI DICE CHE MANCA IL SALVATAGGIO DELLE AZIONI
 
     @Override
     public void delete(Integer key) throws DAOException {
-
+        if(key == null){
+            throw new DAOException("Chiave nulla");
+        }
+        List<Copia> copie = findAll();
+        for(Copia c : copie){
+            if(c.getCodice_inventario() == key){
+                copie.remove(c);
+                return;
+            }
+        }
+        throw new DAOException("Nessuna copia con codice "+ key);
     }
+    //MI SONO FATTO REVISIONARE DA CLAUDE E MI DICE CHE MANCA IL SALVATAGGIO DELLE AZIONI
 
     @Override
     public Copia findById(Integer key) throws DAOException {

@@ -23,28 +23,71 @@ public class FilmCSVDAOImpl implements FilmDAO{
 
     @Override
     public List<Film> findByTitolo(String parteTitolo) throws DAOException {
-        return List.of();
+        List<Film> trovati = new ArrayList<>();
+        List<Film> films = findAll();
+        for(Film f : films){
+            if(f.getTitolo().toLowerCase().contains(parteTitolo)){
+                trovati.add(f);
+            }
+        }
+            return trovati;
     }
 
     @Override
     public List<Film> findByGenere(Genere g) throws DAOException {
-        return List.of();
+        List<Film> trovati = new ArrayList<>();
+        List<Film> films = findAll();
+        for(Film f : films){
+            if(f.getGenere().equals(g)){
+                trovati.add(f);
+            }
+        }
+        return trovati;
     }
 
     @Override
     public void insert(Film film) throws DAOException {
-
+        List<Film> films = findAll();
+        for(Film f : films){
+            if(f.getCodice().equals(film.getCodice())){
+                throw new DAOException("Film già presente con codice "+film.getCodice());
+            }
+        }
+        films.add(film);
     }
+    //MANCHEREBBE UN SALVATAGGIO
 
     @Override
     public void update(Film film) throws DAOException {
-
+        if(film == null){
+            throw new DAOException("Film nulla");
+        }
+        List<Film> films = findAll();
+        for(int i = 0; i < films.size(); i++){
+            if(films.get(i).getCodice().equals(film.getCodice())){
+                films.set(i,film);
+                return;
+            }
+        }
+        throw new DAOException("Nessun film con codice "+film.getCodice());
     }
+    //MANCHEREBBE UN SALVATAGGIO
 
     @Override
     public void delete(String key) throws DAOException {
-
+        if(key == null){
+            throw new DAOException("Chiave nulla");
+        }
+        List<Film> films = findAll();
+        for(Film f : films){
+            if(f.getCodice() == key){
+                films.remove(f);
+                return;
+            }
+        }
+        throw new DAOException("Nessun film con codice "+ key);
     }
+    //MANCHEREBBE UN SALVATAGGIO
 
     @Override
     public Film findById(String key) throws DAOException {
