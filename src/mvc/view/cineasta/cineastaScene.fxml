@@ -72,12 +72,12 @@
    <left>
       <VBox prefHeight="742.0" prefWidth="225.0" style="-fx-border-color: #AAA; -fx-border-width: 0 1 0 0;" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="welcomeLabel" text="Benvenuto, Utente">
+            <Label text="Benvenuto, Utente">
                <font>
                   <Font name="System Bold" size="18.0" />
                </font>
             </Label>
-            <Label fx:id="ruoloLabel" prefHeight="18.0" prefWidth="190.0" text="Ruolo: CINEASTA" textFill="#676767">
+            <Label prefHeight="18.0" prefWidth="190.0" text="Ruolo: CINEASTA" textFill="#676767">
                <VBox.margin>
                   <Insets top="5.0" />
                </VBox.margin>
