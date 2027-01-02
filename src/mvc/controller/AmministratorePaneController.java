@@ -23,6 +23,8 @@ import mvc.model.Utente;
 import mvc.model.enums.Ruolo;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class AmministratorePaneController extends CineastaSceneController{
@@ -128,10 +130,14 @@ public class AmministratorePaneController extends CineastaSceneController{
     }
 
     public void search() {
-
+        ArrayList<Utente> tmp = new ArrayList<>(Arrays.asList(DAOFactory.getInstance().getUtenteDAO().findById(searchbar.getText())));
+        setUtenti(tmp);
     }
 
-    public void reset() { searchbar.clear(); }
+    public void reset() {
+        searchbar.clear();
+        setUtenti(DAOFactory.getInstance().getUtenteDAO().findAll());
+    }
 
     public void salvaConfig() {
         Config.getInstance().set("max.prestiti", Integer.toString(getMaxPrestiti()));

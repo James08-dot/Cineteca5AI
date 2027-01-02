@@ -38,11 +38,12 @@
                   <Insets right="10.0" />
                </HBox.margin>
             </TextField>
-            <Button mnemonicParsing="false" onAction="#reset" text="Reset">
+            <Button mnemonicParsing="false" onAction="#search" text="Cerca">
                <HBox.margin>
                   <Insets left="10.0" right="10.0" />
                </HBox.margin>
             </Button>
+            <Button mnemonicParsing="false" onAction="#reset" text="Reset" />
          </children>
          <VBox.margin>
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
