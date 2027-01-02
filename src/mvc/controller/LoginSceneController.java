@@ -33,6 +33,7 @@ public class LoginSceneController {
             return;
         }
         Utente u = auth(usernameField.getText(), pwdField.getText());
+
         if (u == null) {
             SceneHandler.getInstance().showDialog("Username e/o password sono errati!", Alert.AlertType.ERROR);
             return;

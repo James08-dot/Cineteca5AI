@@ -6,15 +6,12 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import mvc.model.Socio;
-import mvc.model.Utente;
-import mvc.model.enums.Ruolo;
-
+import Singleton.DAOFactory;
 import java.util.List;
 
 public class SociPaneController {

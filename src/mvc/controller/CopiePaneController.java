@@ -19,7 +19,7 @@ import javafx.stage.Stage;
 import mvc.model.Copia;
 import mvc.model.enums.Stato;
 import mvc.model.enums.Supporto;
-
+import Singleton.*;
 import java.io.IOException;
 import java.util.List;
 

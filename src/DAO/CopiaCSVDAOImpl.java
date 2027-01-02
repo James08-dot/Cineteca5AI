@@ -82,7 +82,6 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
             reader.readLine();
             String l;
             while((l = reader.readLine()) != null) {
-                l = reader.readLine();
                 String[] data = l.split(";");
                 Film film = DAOFactory.getInstance().getFilmDAO().findById(data[1]);
                 if (film == null)
