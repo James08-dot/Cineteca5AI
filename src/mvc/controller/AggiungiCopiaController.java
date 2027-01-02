@@ -34,15 +34,6 @@ public class AggiungiCopiaController {
         boxStato.setValue(Stato.DISPONIBILE);
     }
 
-
-
-
-
-
-
-
-
-
     public Copia aggiungiCopia() {
         Film f = DAOFactory.getInstance().getFilmDAO().findById(fieldFilm.getText());
         Copia c = new Copia(Integer.parseInt(fieldCodiceInventario.getText()),f, boxSupporto.getValue(),boxStato.getValue());

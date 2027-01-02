@@ -68,7 +68,12 @@ public class Socio {
         return attivo;
     }
 
+    public Boolean getAttivo() {
+        return attivo;
+    }
     public void setAttivo(boolean attivo) {
         this.attivo = attivo;
     }
+
+
 }

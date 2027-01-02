@@ -3,12 +3,11 @@ package mvc.DAO;
 import mvc.controller.DAOFactory;
 import mvc.model.Copia;
 import mvc.model.Film;
+import mvc.model.Utente;
 import mvc.model.enums.Stato;
 import mvc.model.enums.Supporto;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +29,7 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
             }
         }
         copie.add(copia);
+        writeAll(copie);
     }
     //MI SONO FATTO REVISIONARE DA CLAUDE E MI DICE CHE MANCA IL SALVATAGGIO DELLE AZIONI
 
@@ -58,6 +58,7 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
         for(Copia c : copie){
             if(c.getCodice_inventario() == key){
                 copie.remove(c);
+                writeAll(copie);
                 return;
             }
         }
@@ -96,4 +97,23 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
         }
         return tmp;
     }
+
+    private void writeAll(List<Copia> copie) throws DAOException{
+        try (PrintWriter writer = new PrintWriter(new FileWriter(copiaFile, StandardCharsets.UTF_8))) {
+            writer.println("Codice inventario;film;supporto;stato");
+            for (Copia c : copie) {
+                writer.println(format(c));
+            }
+        } catch (IOException e) {
+            throw new DAOException(e.getMessage());
+        }
+    }
+
+    private String format(Copia c) {
+        return c.getCodice_inventario()+";"+
+                c.getFilm().getCodice()+";"+
+                c.getSupporto().name()+";"+
+                c.getStato();
+    }
+
 }
