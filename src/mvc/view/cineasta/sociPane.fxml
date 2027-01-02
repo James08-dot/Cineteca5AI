@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mvc.controller.SociPaneController">
    <children>
       <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="790.0">
          <children>
@@ -72,13 +72,13 @@
          <items>
             <TableView fx:id="sociTable" prefHeight="200.0" prefWidth="200.0">
                <columns>
-                  <TableColumn fx:id="tesseraCol" prefWidth="75.0" text="tessera" />
-                  <TableColumn fx:id="nomeCol" prefWidth="75.0" text="nome" />
-                  <TableColumn fx:id="cognomeCol" prefWidth="75.0" text="cognome" />
-                  <TableColumn fx:id="emailCol" prefWidth="75.0" text="email" />
-                  <TableColumn fx:id="telCol" prefWidth="75.0" text="telefono" />
-                  <TableColumn fx:id="iscrizioneCol" prefWidth="75.0" text="data_iscrizione" />
-                  <TableColumn fx:id="attivoCol" prefWidth="75.0" text="attivo" />
+                  <TableColumn fx:id="colTessera" prefWidth="75.0" text="tessera" />
+                  <TableColumn fx:id="colNome" prefWidth="75.0" text="nome" />
+                  <TableColumn fx:id="colCognome" prefWidth="75.0" text="cognome" />
+                  <TableColumn fx:id="colEmail" prefWidth="75.0" text="email" />
+                  <TableColumn fx:id="colTelefono" prefWidth="75.0" text="telefono" />
+                  <TableColumn fx:id="colDataIscrizione" prefWidth="75.0" text="data_iscrizione" />
+                  <TableColumn fx:id="colAttivo" prefWidth="75.0" text="attivo" />
                </columns>
                <columnResizePolicy>
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

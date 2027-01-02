@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mvc.controller.PrestitiPaneController">
    <children>
       <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="790.0">
          <children>
@@ -72,11 +72,11 @@
          <items>
             <TableView fx:id="prestitiTable" prefHeight="200.0" prefWidth="200.0">
                <columns>
-                  <TableColumn prefWidth="75.0" text="codice" />
-                  <TableColumn prefWidth="75.0" text="copia" />
-                  <TableColumn prefWidth="75.0" text="film" />
-                  <TableColumn prefWidth="75.0" text="data_scadenza" />
-                  <TableColumn prefWidth="75.0" text="stato" />
+                  <TableColumn fx:id="colCodice" prefWidth="75.0" text="codice" />
+                  <TableColumn fx:id="colCopia" prefWidth="75.0" text="copia" />
+                  <TableColumn fx:id="colFilm" prefWidth="75.0" text="film" />
+                  <TableColumn fx:id="colDataScadenza" prefWidth="75.0" text="data_scadenza" />
+                  <TableColumn fx:id="colStato" prefWidth="75.0" text="stato" />
                </columns>
                <columnResizePolicy>
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

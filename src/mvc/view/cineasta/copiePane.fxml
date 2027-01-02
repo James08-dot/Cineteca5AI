@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mvc.controller.CopiePaneController">
    <children>
       <HBox alignment="CENTER_LEFT" prefHeight="35.0" prefWidth="790.0">
          <children>
@@ -27,7 +27,7 @@
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </HBox.margin>
             </Region>
-            <Button mnemonicParsing="false" text="+ Nuova copia">
+            <Button mnemonicParsing="false" onAction="#apriPannelloAggiungiCopia" text="+ Nuova copia">
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
@@ -72,10 +72,10 @@
          <items>
             <TableView fx:id="copieTable" prefHeight="200.0" prefWidth="200.0">
                <columns>
-                  <TableColumn fx:id="inventarioCol" prefWidth="75.0" text="codice inventario" />
-                  <TableColumn fx:id="filmCol" prefWidth="75.0" text="film" />
-                  <TableColumn fx:id="supportoCol" prefWidth="75.0" text="supporto" />
-                  <TableColumn fx:id="statoCol" prefWidth="75.0" text="stato" />
+                  <TableColumn fx:id="colCodiceInventario" prefWidth="75.0" text="codice inventario" />
+                  <TableColumn fx:id="colFilm" prefWidth="75.0" text="film" />
+                  <TableColumn fx:id="colSupporto" prefWidth="75.0" text="supporto" />
+                  <TableColumn fx:id="colStato" prefWidth="75.0" text="stato" />
                </columns>
                <columnResizePolicy>
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
