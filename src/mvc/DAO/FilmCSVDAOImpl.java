@@ -38,6 +38,7 @@ public class FilmCSVDAOImpl implements FilmDAO{
         for(Film f : films){
             if(f.getGenere().equals(g)){
                 trovati.add(f);
+                writeAll(films);
             }
         }
         return trovati;
@@ -52,6 +53,7 @@ public class FilmCSVDAOImpl implements FilmDAO{
             }
         }
         films.add(film);
+        writeAll(films);
     }
 
 
@@ -64,12 +66,13 @@ public class FilmCSVDAOImpl implements FilmDAO{
         for(int i = 0; i < films.size(); i++){
             if(films.get(i).getCodice().equals(film.getCodice())){
                 films.set(i,film);
+                writeAll(films);
                 return;
             }
         }
         throw new DAOException("Nessun film con codice "+film.getCodice());
     }
-    //MANCHEREBBE UN SALVATAGGIO
+
 
     @Override
     public void delete(String key) throws DAOException {
@@ -85,7 +88,6 @@ public class FilmCSVDAOImpl implements FilmDAO{
         }
         throw new DAOException("Nessun film con codice "+ key);
     }
-    //MANCHEREBBE UN SALVATAGGIO
 
     @Override
     public Film findById(String key) throws DAOException {
@@ -137,4 +139,5 @@ public class FilmCSVDAOImpl implements FilmDAO{
                 f.getTrama()+";"+
                 f.getClassificazione_eta();
     }
+
 }

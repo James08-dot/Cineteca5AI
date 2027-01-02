@@ -37,7 +37,6 @@ public class UtenteCSVDAOImpl implements GenericDAO<Utente, String>{
             }
         }
         if (!updated) throw new DAOException("Utente non trovato");
-
         writeAll(tmp);
     }
 

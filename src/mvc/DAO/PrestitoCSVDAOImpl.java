@@ -5,10 +5,7 @@ import mvc.model.Copia;
 import mvc.model.Prestito;
 import mvc.model.Socio;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +27,7 @@ public class PrestitoCSVDAOImpl implements GenericDAO<Prestito, Integer> {
             }
         }
         prestiti.add(prestito);
+        writeAll(prestiti);
     }
 
     @Override
@@ -41,6 +39,7 @@ public class PrestitoCSVDAOImpl implements GenericDAO<Prestito, Integer> {
         for(int i = 0; i < prestiti.size(); i++){
             if(prestiti.get(i).getCodice() == prestito.getCodice()){
                 prestiti.set(i,prestito);
+                writeAll(prestiti);
                 return;
             }
         }
@@ -56,6 +55,7 @@ public class PrestitoCSVDAOImpl implements GenericDAO<Prestito, Integer> {
         for(Prestito p : prestiti){
             if(p.getCodice() == key){
                 prestiti.remove(p);
+                writeAll(prestiti);
                 return;
             }
         }
@@ -88,4 +88,25 @@ public class PrestitoCSVDAOImpl implements GenericDAO<Prestito, Integer> {
         }
         return tmp;
     }
+
+    private void writeAll(List<Prestito> prestiti) throws DAOException{
+        try (PrintWriter writer = new PrintWriter(new FileWriter(prestitoFile, StandardCharsets.UTF_8))) {
+            writer.println("codice;copia;socio;data inizio;data scadenza; data sostituzione");
+            for (Prestito p : prestiti) {
+                writer.println(format(p));
+            }
+        } catch (IOException e) {
+            throw new DAOException(e.getMessage());
+        }
+    }
+
+    private String format(Prestito p) {
+        return p.getCodice()+";"+
+                p.getCopia().getCodice_inventario()+";"+
+                p.getSocio().getNome()+";"+
+                p.getData_inizio()+";"+
+                p.getData_scadenza()+";"+
+                p.getData_restituzione();
+    }
+
 }
