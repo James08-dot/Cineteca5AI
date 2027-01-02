@@ -6,6 +6,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import mvc.DAO.DAOException;
 import mvc.model.Utente;
 import mvc.model.enums.Ruolo;
 
@@ -20,16 +21,18 @@ public class AggiungiUserController {
 
     @FXML
     private void initialize() {
-        ruoloComboBox.setItems(FXCollections.observableArrayList(Ruolo.values()));
-        tesseraField.setVisible(false);
-        ruoloComboBox.valueProperty().addListener((ob, precedente, attuale) -> {
-            if (tesseraField != null) {
-                boolean isSocio = attuale == Ruolo.SOCIO;
-                tesseraField.setVisible(isSocio);
-                tesseraField.setManaged(isSocio);
-                if (!isSocio) tesseraField.clear();
-            }
-        });
+        if (ruoloComboBox != null) {
+            ruoloComboBox.setItems(FXCollections.observableArrayList(Ruolo.values()));
+            tesseraField.setVisible(false);
+            ruoloComboBox.valueProperty().addListener((ob, precedente, attuale) -> {
+                if (tesseraField != null) {
+                    boolean isSocio = attuale == Ruolo.SOCIO;
+                    tesseraField.setVisible(isSocio);
+                    tesseraField.setManaged(isSocio);
+                    if (!isSocio) tesseraField.clear();
+                }
+            });
+        }
     }
 
     public Utente aggiungi() {

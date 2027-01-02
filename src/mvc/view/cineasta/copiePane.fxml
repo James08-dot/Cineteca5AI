@@ -27,7 +27,7 @@
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </HBox.margin>
             </Region>
-            <Button mnemonicParsing="false" onAction="#aggiungiCopia" text="+ Nuova copia">
+            <Button mnemonicParsing="false" onAction="#apriPannelloAggiungiCopia" text="+ Nuova copia">
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>

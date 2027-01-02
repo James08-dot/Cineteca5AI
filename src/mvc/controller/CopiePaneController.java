@@ -52,7 +52,8 @@ public class CopiePaneController {
         data.setAll(lista);
     }
 
-    public void aggiungiCopia(ActionEvent event) throws IOException {
+    @FXML
+    public void apriPannelloAggiungiCopia(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("../view/cineasta/aggiungiCopia.fxml"));
         Parent root = loader.load();
         Stage primaryStage = (Stage)((Node)event.getSource()).getScene().getWindow();

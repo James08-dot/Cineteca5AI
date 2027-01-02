@@ -27,11 +27,23 @@ public class AggiungiCopiaController {
 
     @FXML
     private void initialize() {
-        boxSupporto.setItems(FXCollections.observableArrayList(Supporto.values()));
-        boxStato.setItems(FXCollections.observableArrayList(Stato.values()));
+        boxSupporto.getItems().setAll(Supporto.values());
+        boxStato.getItems().setAll(Stato.values());
+
+        boxSupporto.setValue(Supporto.BLU_RAY);
+        boxStato.setValue(Stato.IN_CORSO);
     }
 
-    public Copia aggiungi() {
+
+
+
+
+
+
+
+
+
+    public Copia aggiungiCopia() {
         Film f = DAOFactory.getInstance().getFilmDAO().findById(fieldFilm.getText());
         Copia c = new Copia(Integer.parseInt(fieldCodiceInventario.getText()),f, boxSupporto.getValue(),boxStato.getValue());
         DAOFactory.getInstance().getCopiaDAO().insert(c);
