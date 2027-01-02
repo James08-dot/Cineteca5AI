@@ -1,7 +1,6 @@
 package mvc.controller;
 
 import mvc.DAO.*;
-import mvc.model.*;
 
 public class DAOFactory {
 

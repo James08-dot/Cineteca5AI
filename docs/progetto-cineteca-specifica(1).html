@@ -57,7 +57,7 @@
 <p class="sub">Obiettivi didattici</p>
 <ul>
   <li>Applicare il pattern architetturale <strong>MVC</strong> separando interfaccia, logica e dati.</li>
-  <li>Usare i design pattern <strong>DAO</strong> (accesso ai dati) e <strong>Singleton</strong> (risorse uniche dell'applicazione).</li>
+  <li>Usare i design pattern <strong>mvc.DAO</strong> (accesso ai dati) e <strong>Singleton</strong> (risorse uniche dell'applicazione).</li>
   <li>Rendere persistenti i dati <strong>su file</strong>, senza DBMS.</li>
   <li>Costruire un'interfaccia grafica con <strong>Java Swing</strong>.</li>
   <li>Produrre la documentazione tipica di un progetto reale.</li>
@@ -184,7 +184,7 @@
 <table>
   <thead><tr><th>ID</th><th>Requisito</th></tr></thead>
   <tbody>
-    <tr><td>RNF01</td><td>Architettura MVC: nessuna classe della View accede direttamente ai file o ai DAO</td></tr>
+    <tr><td>RNF01</td><td>Architettura MVC: nessuna classe della View accede direttamente ai file o ai mvc.DAO</td></tr>
     <tr><td>RNF02</td><td>Persistenza su file: i dati sopravvivono alla chiusura dell'applicazione</td></tr>
     <tr><td>RNF03</td><td>All'avvio, se i file mancano, vengono creati vuoti senza errori</td></tr>
     <tr><td>RNF04</td><td>Validazione di tutti gli input con messaggi chiari (<code>JOptionPane</code>), nessuna eccezione mostrata all'utente</td></tr>
@@ -224,14 +224,14 @@
 </ul>
 
 <h2 id="s8">8. Architettura</h2>
-<p>L'applicazione è organizzata a strati: la View chiama solo i Controller, i Controller usano il Model e le interfacce DAO, e solo le implementazioni DAO accedono ai file.</p>
+<p>L'applicazione è organizzata a strati: la View chiama solo i Controller, i Controller usano il Model e le interfacce mvc.DAO, e solo le implementazioni mvc.DAO accedono ai file.</p>
 
 <figure>
-<svg viewBox="0 0 760 456" role="img" aria-label="La View parla solo con i Controller; solo i DAO leggono e scrivono i file" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
+<svg viewBox="0 0 760 456" role="img" aria-label="La View parla solo con i Controller; solo i mvc.DAO leggono e scrivono i file" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13">
   <defs>
     <marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8c959f"/></marker>
   </defs>
-  <text x="24" y="30" font-size="15" font-weight="600" fill="#1f2328">La View parla solo con i Controller; solo i DAO leggono e scrivono i file</text>
+  <text x="24" y="30" font-size="15" font-weight="600" fill="#1f2328">La View parla solo con i Controller; solo i mvc.DAO leggono e scrivono i file</text>
   <g fill="none" stroke="#8c959f" stroke-width="1.25">
     <path d="M254 112V136" marker-end="url(#arch-arrow)"/>
     <path d="M254 192V216" marker-end="url(#arch-arrow)"/>
@@ -258,9 +258,9 @@
     <text x="254" y="100" font-size="11.5" fill="#59636e">JFrame, JPanel, JDialog, TableModel: solo componenti grafici</text>
     <text x="254" y="160" font-weight="600" fill="#1f2328">Controller</text>
     <text x="254" y="180" font-size="11.5" fill="#59636e">riceve gli eventi, valida gli input, applica le regole RB, aggiorna la View</text>
-    <text x="254" y="240" font-weight="600" fill="#1f2328">Interfacce DAO</text>
+    <text x="254" y="240" font-weight="600" fill="#1f2328">Interfacce mvc.DAO</text>
     <text x="254" y="260" font-size="11.5" fill="#59636e">GenericDAO, FilmDAO, SocioDAO, PrestitoDAO, ...</text>
-    <text x="254" y="320" font-weight="600" fill="#1f2328">Implementazioni DAO su file</text>
+    <text x="254" y="320" font-weight="600" fill="#1f2328">Implementazioni mvc.DAO su file</text>
     <text x="254" y="340" font-size="11.5" fill="#1f2328">FilmDAOFile, SocioDAOFile, ...: le uniche classi che leggono e scrivono</text>
     <text x="254" y="400" font-weight="600" fill="#1f2328">File di dati</text>
     <text x="254" y="420" font-size="11.5" fill="#59636e">un file per entità + config.properties</text>
@@ -274,11 +274,11 @@
   <text x="532" y="228" font-size="11.5" fill="#1f2328">StatoCopia, Ruolo</text>
   <text x="532" y="256" font-size="11.5" fill="#59636e">usato da tutti gli strati</text>
   <text x="532" y="320" font-weight="600" fill="#1f2328">Singleton (util)</text>
-  <text x="532" y="344" font-size="11.5" fill="#1f2328">DAOFactory: crea i DAO</text>
+  <text x="532" y="344" font-size="11.5" fill="#1f2328">DAOFactory: crea i mvc.DAO</text>
   <text x="532" y="364" font-size="11.5" fill="#1f2328">Sessione: utente loggato</text>
   <text x="532" y="408" font-size="11.5" fill="#1f2328">Config: config.properties</text>
 </svg>
-<figcaption>Architettura a strati · MVC + DAO + Singleton</figcaption>
+<figcaption>Architettura a strati · MVC + mvc.DAO + Singleton</figcaption>
 </figure>
 <p>Le frecce indicano chi chiama chi; il Model (linee tratteggiate) è condiviso da tutti gli strati.</p>
 
@@ -286,11 +286,11 @@
 <ul>
   <li><strong>Model:</strong> classi POJO con costruttori, getter/setter, <code>equals</code>/<code>hashCode</code> sulla chiave e <code>toString</code>; nessun riferimento a Swing.</li>
   <li><strong>View:</strong> solo componenti Swing; espone metodi per leggere gli input e mostrare messaggi, e registra i listener forniti dal Controller.</li>
-  <li><strong>Controller:</strong> riceve gli eventi dalla View, valida gli input, applica le regole di business, invoca i DAO e aggiorna la View.</li>
+  <li><strong>Controller:</strong> riceve gli eventi dalla View, valida gli input, applica le regole di business, invoca i mvc.DAO e aggiorna la View.</li>
 </ul>
 
-<p class="sub">DAO</p>
-<p>Ogni entità ha un'interfaccia DAO e un'implementazione su file. Cambiare il tipo di persistenza deve richiedere solo nuove classi DAO, senza modificare Controller e View. Gli errori di I/O sono incapsulati in una <code>DAOException</code>.</p>
+<p class="sub">mvc.DAO</p>
+<p>Ogni entità ha un'interfaccia mvc.DAO e un'implementazione su file. Cambiare il tipo di persistenza deve richiedere solo nuove classi mvc.DAO, senza modificare Controller e View. Gli errori di I/O sono incapsulati in una <code>DAOException</code>.</p>
 <pre><code>public interface GenericDAO&lt;T, K&gt; {
     void insert(T t) throws DAOException;
     void update(T t) throws DAOException;
@@ -308,7 +308,7 @@ public interface FilmDAO extends GenericDAO&lt;Film, String&gt; {
 <table>
   <thead><tr><th>Classe</th><th>Responsabilità</th></tr></thead>
   <tbody>
-    <tr><td><code>DAOFactory</code></td><td>crea e restituisce un'unica istanza di ciascun DAO (<code>getFilmDAO()</code>, <code>getSocioDAO()</code>, …)</td></tr>
+    <tr><td><code>DAOFactory</code></td><td>crea e restituisce un'unica istanza di ciascun mvc.DAO (<code>getFilmDAO()</code>, <code>getSocioDAO()</code>, …)</td></tr>
     <tr><td><code>Config</code></td><td>legge e salva <code>config.properties</code> (max prestiti, durata, cartella dati)</td></tr>
     <tr><td><code>Sessione</code></td><td>mantiene l'utente autenticato e il suo ruolo</td></tr>
   </tbody>
@@ -339,13 +339,13 @@ public interface FilmDAO extends GenericDAO&lt;Film, String&gt; {
   <thead><tr><th>Consentito</th><th>Non consentito</th></tr></thead>
   <tbody>
     <tr><td>Chiedere di revisionare una classe scritta da te e di elencarne i problemi</td><td>Chiedere di scrivere una classe, un metodo o una finestra</td></tr>
-    <tr><td>Chiedere se il diagramma UML rispetta MVC e DAO</td><td>Chiedere di generare diagrammi UML, schede o manuali</td></tr>
+    <tr><td>Chiedere se il diagramma UML rispetta MVC e mvc.DAO</td><td>Chiedere di generare diagrammi UML, schede o manuali</td></tr>
     <tr><td>Chiedere di spiegare un messaggio di errore o un concetto</td><td>Incollare nel progetto codice o testo prodotto dall'IA</td></tr>
     <tr><td>Chiedere se i requisiti o le schede sono completi e coerenti</td><td>Chiedere di correggere il codice al posto tuo ("riscrivilo corretto")</td></tr>
   </tbody>
 </table>
 <p><strong>Esempio di prompt ammesso:</strong></p>
-<blockquote>Ti incollo la classe <code>FilmDAOFile</code> che ho scritto. Fai da revisore: elenca errori, casi non gestiti e violazioni del pattern DAO, senza riscrivere il codice.</blockquote>
+<blockquote>Ti incollo la classe <code>FilmDAOFile</code> che ho scritto. Fai da revisore: elenca errori, casi non gestiti e violazioni del pattern mvc.DAO, senza riscrivere il codice.</blockquote>
 <p><strong>Registro delle revisioni.</strong> Il file <code>docs/registro-ia.md</code> raccoglie una riga per ogni revisione richiesta:</p>
 <table class="wrap">
   <thead><tr><th>N.</th><th>Data</th><th>Studente</th><th>Strumento</th><th>Cosa ho fatto revisionare</th><th>Prompt</th><th>Osservazioni dell'IA (sintesi)</th><th>Cosa ho deciso e modificato io</th></tr></thead>

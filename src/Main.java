@@ -4,12 +4,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import mvc.DAO.*;
-import mvc.controller.DAOFactory;
-import mvc.controller.PasswordHasher;
-import mvc.model.Utente;
-import mvc.model.enums.Ruolo;
-
 public class Main extends Application {
 
     @Override

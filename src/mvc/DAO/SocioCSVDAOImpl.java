@@ -1,9 +1,6 @@
 package mvc.DAO;
 
-import mvc.model.Copia;
 import mvc.model.Socio;
-import mvc.model.Utente;
-import mvc.model.enums.Ruolo;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;

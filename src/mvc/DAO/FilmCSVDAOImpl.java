@@ -1,7 +1,6 @@
 package mvc.DAO;
 
 import mvc.controller.DAOFactory;
-import mvc.model.Copia;
 import mvc.model.Film;
 import mvc.model.Regista;
 import mvc.model.enums.Genere;

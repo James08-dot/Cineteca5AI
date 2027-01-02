@@ -3,7 +3,6 @@ package mvc.DAO;
 import mvc.controller.DAOFactory;
 import mvc.model.Copia;
 import mvc.model.Film;
-import mvc.model.Utente;
 import mvc.model.enums.Stato;
 import mvc.model.enums.Supporto;
 

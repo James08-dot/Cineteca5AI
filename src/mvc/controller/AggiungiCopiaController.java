@@ -1,16 +1,11 @@
 package mvc.controller;
 
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import mvc.DAO.UtenteCSVDAOImpl;
 import mvc.model.Copia;
 import mvc.model.Film;
-import mvc.model.Utente;
-import mvc.model.enums.Ruolo;
 import mvc.model.enums.Stato;
 import mvc.model.enums.Supporto;
 
