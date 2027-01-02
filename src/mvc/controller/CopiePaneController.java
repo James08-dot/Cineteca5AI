@@ -31,7 +31,7 @@ public class CopiePaneController {
     @FXML
     TableColumn<Copia, String> colFilm;
     @FXML
-    TableColumn<Copia, Supporto> colSupport;
+    TableColumn<Copia, Supporto> colSupporto;
     @FXML
     TableColumn<Copia, Stato> colStato;
 
@@ -42,7 +42,7 @@ public class CopiePaneController {
     private void initialize() {
         colCodiceInventario.setCellValueFactory(new PropertyValueFactory<>("codice inventario"));
         colFilm.setCellValueFactory(new PropertyValueFactory<>("film"));
-        colSupport.setCellValueFactory(new PropertyValueFactory<>("support"));
+        colSupporto.setCellValueFactory(new PropertyValueFactory<>("support"));
         colStato.setCellValueFactory(new PropertyValueFactory<>("stato"));
         copieTable.setItems(data);
         setCopie(DAOFactory.getInstance().getCopiaDAO().findAll());

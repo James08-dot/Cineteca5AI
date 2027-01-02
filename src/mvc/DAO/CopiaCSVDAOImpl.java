@@ -31,7 +31,6 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
         copie.add(copia);
         writeAll(copie);
     }
-    //MI SONO FATTO REVISIONARE DA CLAUDE E MI DICE CHE MANCA IL SALVATAGGIO DELLE AZIONI
 
     @Override
     public void update(Copia copia) throws DAOException {
@@ -47,7 +46,6 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
         }
         throw new DAOException("Nessuna copia con codice "+copia.getCodice_inventario());
     }
-    //MI SONO FATTO REVISIONARE DA CLAUDE E MI DICE CHE MANCA IL SALVATAGGIO DELLE AZIONI
 
     @Override
     public void delete(Integer key) throws DAOException {
@@ -64,7 +62,6 @@ public class CopiaCSVDAOImpl implements GenericDAO<Copia, Integer>{
         }
         throw new DAOException("Nessuna copia con codice "+ key);
     }
-    //MI SONO FATTO REVISIONARE DA CLAUDE E MI DICE CHE MANCA IL SALVATAGGIO DELLE AZIONI
 
     @Override
     public Copia findById(Integer key) throws DAOException {

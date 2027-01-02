@@ -1,14 +1,12 @@
 package mvc.DAO;
 
 import mvc.controller.DAOFactory;
+import mvc.model.Copia;
 import mvc.model.Film;
 import mvc.model.Regista;
 import mvc.model.enums.Genere;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,7 +53,7 @@ public class FilmCSVDAOImpl implements FilmDAO{
         }
         films.add(film);
     }
-    //MANCHEREBBE UN SALVATAGGIO
+
 
     @Override
     public void update(Film film) throws DAOException {
@@ -118,5 +116,25 @@ public class FilmCSVDAOImpl implements FilmDAO{
             return new ArrayList<>();
         }
         return tmp;
+    }
+
+    private void writeAll(List<Film> films) throws DAOException{
+        try (PrintWriter writer = new PrintWriter(new FileWriter(filmFile, StandardCharsets.UTF_8))) {
+            writer.println("codice;titolo;durata min;genere;regista;trama;classificazione età");
+            for (Film f : films) {
+                writer.println(format(f));
+            }
+        } catch (IOException e) {
+            throw new DAOException(e.getMessage());
+        }
+    }
+
+    private String format(Film f) {
+        return f.getCodice()+";"+
+                f.getTitolo()+";"+
+                f.getDurata_min()+";"+
+                f.getRegista()+";"+
+                f.getTrama()+";"+
+                f.getClassificazione_eta();
     }
 }
