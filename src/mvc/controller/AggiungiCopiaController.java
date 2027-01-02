@@ -1,5 +1,6 @@
 package mvc.controller;
 
+import Singleton.DAOFactory;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
@@ -18,7 +19,6 @@ public class AggiungiCopiaController {
 
     @FXML
     ComboBox<Stato> boxStato;
-
 
     @FXML
     private void initialize() {

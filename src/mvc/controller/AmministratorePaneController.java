@@ -1,5 +1,9 @@
 package mvc.controller;
 
+import Singleton.Config;
+import Singleton.DAOFactory;
+import Singleton.SceneHandler;
+import Singleton.Sessione;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -21,9 +25,9 @@ import mvc.model.enums.Ruolo;
 import java.io.IOException;
 import java.util.List;
 
-public class AmministratoreSceneController extends CineastaSceneController{
+public class AmministratorePaneController extends CineastaSceneController{
 
-    //@FXML TextField searchbar;
+    @FXML TextField searchbar;
     @FXML TableView<Utente> utentiTable;
     @FXML TableColumn<Utente, String> colUsername;
     @FXML TableColumn<Utente, Ruolo> colRuolo;
@@ -33,8 +37,7 @@ public class AmministratoreSceneController extends CineastaSceneController{
     private final ObservableList<Utente> data = FXCollections.observableArrayList();
     private final KeyCombination logoutShortcut = new KeyCodeCombination(KeyCode.ESCAPE);
 
-    @FXML
-    private void initialize() {
+    @FXML @Override protected void initialize() {
         colUsername.setCellValueFactory(new PropertyValueFactory<>("username"));
         colRuolo.setCellValueFactory(new PropertyValueFactory<>("ruolo"));
         utentiTable.setItems(data);
@@ -93,10 +96,17 @@ public class AmministratoreSceneController extends CineastaSceneController{
 
     public void rimuoviUtente() {
         Utente selezionato = utentiTable.getSelectionModel().getSelectedItem();
+
         if (selezionato == null) {
             SceneHandler.getInstance().showDialog("Nessun utente selezionato! Seleziona un utente", Alert.AlertType.WARNING);
             return;
         }
+
+        if (selezionato.getUsername().equals(Sessione.getInstance().getUtente().getUsername())) {
+            SceneHandler.getInstance().showDialog("Questa operazione è non permessa!", Alert.AlertType.WARNING);
+            return;
+        }
+
         DAOFactory.getInstance().getUtenteDAO().delete(selezionato.getUsername());
         setUtenti(DAOFactory.getInstance().getUtenteDAO().findAll());
     }
@@ -115,5 +125,16 @@ public class AmministratoreSceneController extends CineastaSceneController{
         } catch (NumberFormatException e) {
             return 0;
         }
+    }
+
+    public void search() {
+
+    }
+
+    public void reset() { searchbar.clear(); }
+
+    public void salvaConfig() {
+        Config.getInstance().set("max.prestiti", Integer.toString(getMaxPrestiti()));
+        Config.getInstance().set("max.durataGiorni", Integer.toString(getDurataMax()));
     }
 }

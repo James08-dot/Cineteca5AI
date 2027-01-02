@@ -1,6 +1,6 @@
-package mvc.controller;
+package Singleton;
 
-import mvc.DAO.*;
+import DAO.*;
 
 public class DAOFactory {
 

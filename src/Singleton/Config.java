@@ -1,4 +1,4 @@
-package mvc.controller;
+package Singleton;
 
 import java.io.*;
 import java.util.Properties;
@@ -29,7 +29,7 @@ public class Config {
 
     public void scrittura() {
         try (FileOutputStream output = new FileOutputStream("data/config.properties")) {
-            properties.store(output, "CinetecaFX configs");
+            properties.store(output, "");
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
         } catch (IOException e) {

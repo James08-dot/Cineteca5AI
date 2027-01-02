@@ -72,12 +72,12 @@
    <left>
       <VBox prefHeight="742.0" prefWidth="225.0" style="-fx-border-color: #AAA; -fx-border-width: 0 1 0 0;" BorderPane.alignment="CENTER">
          <children>
-            <Label text="Benvenuto, Utente">
+            <Label fx:id="welcomeLabel" text="Benvenuto, Utente">
                <font>
                   <Font name="System Bold" size="18.0" />
                </font>
             </Label>
-            <Label prefHeight="18.0" prefWidth="190.0" text="Ruolo: CINEASTA" textFill="#676767">
+            <Label fx:id="ruoloLabel" prefHeight="18.0" prefWidth="190.0" text="Ruolo: CINEASTA" textFill="#676767">
                <VBox.margin>
                   <Insets top="5.0" />
                </VBox.margin>
@@ -102,6 +102,7 @@
                   <Insets bottom="10.0" />
                </VBox.margin>
             </Button>
+            <Button fx:id="adminViewBtn" mnemonicParsing="false" onAction="#switchToAdmin" prefHeight="26.0" prefWidth="185.0" text="Admin" />
             <Region prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
             <Separator prefWidth="200.0">
                <padding>
@@ -123,6 +124,7 @@
             <fx:include fx:id="prestitiView" source="prestitiPane.fxml" />
             <fx:include fx:id="copieView" managed="false" source="copiePane.fxml" visible="false" />
             <fx:include fx:id="sociView" managed="false" source="sociPane.fxml" visible="false" />
+            <fx:include fx:id="CatalogoView" source="catalogoPane.fxml" />
          </children>
       </StackPane>
    </center>

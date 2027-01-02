@@ -1,8 +1,9 @@
-package mvc.DAO;
+package DAO;
 
-import mvc.controller.DAOFactory;
+import Singleton.DAOFactory;
 import mvc.model.Copia;
 import mvc.model.Film;
+import mvc.model.Utente;
 import mvc.model.enums.Stato;
 import mvc.model.enums.Supporto;
 

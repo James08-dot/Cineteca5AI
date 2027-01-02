@@ -1,6 +1,9 @@
-package mvc.DAO;
+package DAO;
 
+import mvc.model.Copia;
 import mvc.model.Socio;
+import mvc.model.Utente;
+import mvc.model.enums.Ruolo;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -36,7 +39,6 @@ public class SocioCSVDAOImpl implements GenericDAO<Socio, String> {
         for(int i = 0; i < soci.size(); i++){
             if(soci.get(i).getNome().equals(socio.getNome())){
                 soci.set(i,socio);
-                writeAll(soci);
                 return;
             }
         }

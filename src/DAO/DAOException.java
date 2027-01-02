@@ -1,4 +1,4 @@
-package mvc.DAO;
+package DAO;
 
 public class DAOException extends RuntimeException {
     public DAOException(String message) {

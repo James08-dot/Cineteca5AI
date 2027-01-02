@@ -1,5 +1,8 @@
 package mvc.controller;
 
+import Singleton.DAOFactory;
+import Singleton.PasswordHasher;
+import Singleton.SceneHandler;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -18,7 +21,7 @@ public class CreaAccountController {
     PasswordField pwdField;
 
     public void sendToLogin(ActionEvent event) throws IOException {
-        SceneHandler.getInstance().cambiaScene(event, "../view/loginScene.fxml", "CinetecaFX — Login");
+        SceneHandler.getInstance().cambiaScene(event, "/mvc/view/loginScene.fxml", "CinetecaFX — Login");
     }
 
     public void creaNuovoAccount(ActionEvent event) throws IOException {

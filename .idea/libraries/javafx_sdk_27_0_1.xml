@@ -1,10 +1,10 @@
 <component name="libraryTable">
   <library name="javafx-sdk-27.0.1">
     <CLASSES>
-      <root url="file://$USER_HOME$/Desktop/javafx-sdk-27.0.1.1/lib" />
+      <root url="file://$JAVAFX27$" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />
-    <jarDirectory url="file://$USER_HOME$/Desktop/javafx-sdk-27.0.1.1/lib" recursive="false" />
+    <jarDirectory url="file://$JAVAFX27$" recursive="false" />
   </library>
 </component>
